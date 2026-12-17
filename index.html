@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+</head>
+<body>
+<title>Умная поляна</title>
+<meta name="claude:search" content="Игры на логику и счёт для детей 4–5 и 7–8 лет на русском. Ребёнок выбирает героя, решает задания мышкой и собирает звёзды. Есть озвучка и страница успехов для родителей.">
+<style>
+/* layout: one centred play field; home = two hero cards, then topic grid, then one task at a time */
+:root{--sky:#dff1fb;--card:#fff;--ink:#1d2b45;--soft:#5b6b87;--sun:#ffb703;--leaf:#2a9d55;--berry:#e5484d;--line:#c5dcea;--grass:#b9e4a5;
+--head:"Unbounded",system-ui,sans-serif;--body:"Nunito",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#111a2e;--card:#1c2842;--ink:#eef4ff;--soft:#a9b8d6;--line:#34446a;--grass:#1f3b2c;color-scheme:dark}}
+:root[data-theme="dark"]{--sky:#111a2e;--card:#1c2842;--ink:#eef4ff;--soft:#a9b8d6;--line:#34446a;--grass:#1f3b2c;color-scheme:dark}
+html,body{min-height:100%}
+body{background:linear-gradient(var(--sky) 70%,var(--grass));background-attachment:fixed;color:var(--ink);font:700 18px/1.4 var(--body);min-height:100vh}
+main{max-width:920px;margin:0 auto;padding-block:24px 48px;padding-inline:16px}
+h1,h2{font-family:var(--head);margin:0;text-wrap:balance;line-height:1.25}
+h1{font-size:clamp(26px,4vw,40px)}h2{font-size:24px}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:12px 18px;transition:transform .12s}
+button:hover{transform:translateY(-3px);border-color:var(--sun)}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:24px}
+.big{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px}
+.big svg{width:150px;height:150px}
+.big small,.soft{color:var(--soft);font-size:16px}
+.ico{font-size:52px;line-height:1.2}
+.hero{display:flex;gap:16px;align-items:center}
+.hero svg{width:96px;height:96px;flex:none;animation:bob 2.6s ease-in-out infinite}
+.say{background:var(--card);border-radius:22px;padding:14px 20px;flex:1;min-width:0;font-size:22px}
+.stage{background:var(--card);border:3px solid var(--line);border-radius:28px;padding:24px;margin-top:16px;text-align:center}
+.show{font-size:44px;line-height:1.5;min-height:66px;overflow-wrap:anywhere}
+.opts{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:24px}
+.opts button{min-width:110px;min-height:92px;font-size:40px}
+.opts button.ok{background:var(--leaf);border-color:var(--leaf);color:#fff;animation:pop .5s}
+.opts button.no{border-color:var(--berry);animation:shake .4s}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:18px;height:18px;border-radius:50%;background:var(--line)}
+.dots i.g{background:var(--leaf)}.dots i.y{background:var(--sun)}
+.mx{display:inline-grid;gap:6px}.mx span{width:64px;height:64px;display:grid;place-items:center;border:2px solid var(--line);border-radius:12px;font-size:34px}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,110px));gap:12px;justify-content:center}
+.mem button{height:100px;font-size:46px;padding:0}
+.happy svg{animation:jump .6s 2!important}
+.confetti{position:fixed;top:-30px;font-size:28px;pointer-events:none;animation:fall 2.2s linear forwards}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:2px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes jump{50%{transform:translateY(-28px) rotate(8deg)}}
+@keyframes pop{50%{transform:scale(1.2)}}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:520px){.mem{grid-template-columns:repeat(3,1fr)}.show{font-size:32px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&family=Unbounded:wght@700&display=swap">
+<main id="app"></main>
+<script>
+// ---------- heroes (original drawings) ----------
+const eye=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="#1d2b45"/><circle cx="${x+2}" cy="${y-2}" r="2" fill="#fff"/>`;
+const HERO={
+ small:{name:"Ёжик Пуфик",svg:`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 92 6 70l12 3-6-22 15 8 1-24 14 14 9-25 11 20 15-20 5 24 18-12-4 24 18-4-12 20 12 12-10 12z" fill="#8a5a3b"/><ellipse cx="64" cy="78" rx="37" ry="32" fill="#f4d2a8"/>${eye(52,70)}${eye(78,70)}<ellipse cx="66" cy="84" rx="7" ry="5" fill="#1d2b45"/><path d="M54 94q12 10 24 0" stroke="#1d2b45" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="41" cy="86" r="6" fill="#f08a8a"/><circle cx="91" cy="86" r="6" fill="#f08a8a"/></svg>`},
+ big:{name:"Робот Искра",svg:`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 24V10" stroke="#5b6b87" stroke-width="5"/><circle cx="60" cy="9" r="7" fill="#ffb703"/><rect x="18" y="24" width="84" height="64" rx="22" fill="#4c8dff"/><rect x="28" y="36" width="64" height="40" rx="16" fill="#eaf4ff"/>${eye(46,52)}${eye(74,52)}<path d="M48 64q12 9 24 0" stroke="#1d2b45" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="8" y="44" width="10" height="24" rx="5" fill="#2a5fc4"/><rect x="102" y="44" width="10" height="24" rx="5" fill="#2a5fc4"/><rect x="34" y="92" width="52" height="22" rx="10" fill="#2a5fc4"/><circle cx="60" cy="103" r="5" fill="#ffb703"/></svg>`}};
+
+// ---------- helpers ----------
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[R(0,a.length-1)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nums=(ans,n,min=0)=>{const s=new Set([ans]);while(s.size<n){const v=ans+R(-4,4);if(v>=min)s.add(v)}return mix([...s])};
+const ANIM=["🐶","🐱","🐰","🐻","🦊","🐸","🐵","🐯"], FOOD=["🍎","🍌","🍓","🍐","🍒","🍉","🥕","🍇"], RIDE=["🚗","🚌","🚲","🚂","🚁","⛵","🚜","🚀"], TOY=["⚽","🎈","🧸","🪁","🎲","🥁"], WEAR=["👕","👖","🧦","🧢","🧤","👗"], FLOW=["🌷","🌻","🌹","🌼"];
+const GROUPS=[[ANIM,"животные"],[FOOD,"еда"],[RIDE,"транспорт"],[WEAR,"одежда"],[FLOW,"цветы"]];
+const MARK=["🔴","🔵","🟢","🟡","🟣","🟠"];
+const T=(say,show,opts,ans)=>({say,show,opts,ans});
+
+// ---------- tasks: l = level 1..3 ----------
+const SMALL={
+ count:{t:"Считаем",i:"🍎",g:l=>{const n=R(1,[5,7,10][l-1]),e=pick([...FOOD,...ANIM]);return T("Сколько тут предметов? Посчитай.",e.repeat(n),nums(n,3,1),n)}},
+ odd:{t:"Что лишнее",i:"🧦",g:l=>{const[a,b]=mix(GROUPS),x=pick(b[0]),o=mix([...mix(a[0]).slice(0,l>1?3:2),x]);return T("Что здесь лишнее?","🔍",o,x)}},
+ next:{t:"Что дальше",i:"🔴",g:l=>{const c=mix(MARK),u=[[0,1],[0,0,1],[0,1,2]][l-1],s=Array.from({length:u.length*2+R(0,u.length-1)},(_,i)=>c[u[i%u.length]]),ans=c[u[s.length%u.length]];return T("Что будет дальше?",s.join("")+"❓",mix(c.slice(0,3)),ans)}},
+ more:{t:"Где больше",i:"⚖️",g:l=>{const more=Math.random()<.5,max=[5,7,9][l-1],a=R(1,max);let b=R(1,max);while(b===a)b=R(1,max);const[e,f]=mix(FOOD),A=e.repeat(a),B=f.repeat(b),win=(a>b)===more?A:B;return T(more?"Где больше? Нажми на эту группу.":"Где меньше? Нажми на эту группу.",more?"➕":"➖",[A,B],win)}},
+ pair:{t:"Кому что",i:"🐝",g:()=>{const P=[["🐝","🍯"],["🐶","🦴"],["🐰","🥕"],["🐵","🍌"],["🐭","🧀"],["🐼","🎋"],["🐟","🌊"],["🐦","🪺"],["🐄","🌿"],["🕷️","🕸️"]],s=mix(P).slice(0,3),x=s[0];return T("Что подходит этому другу?",x[0],mix(s.map(p=>p[1])),x[1])}},
+ memory:{t:"Найди пары",i:"🃏",memory:l=>[3,4,6][l-1]}
+};
+const BIG={
+ math:{t:"Примеры",i:"➕",g:l=>{const max=[20,50,100][l-1];let a=R(2,max-2),b=R(1,max-a),c=a+b,k=R(0,l>1?2:1),s,ans;if(k===0){s=`${a} + ${b} = ❓`;ans=c}else if(k===1){s=`${c} − ${a} = ❓`;ans=b}else{s=`${a} + ❓ = ${c}`;ans=b}return T("Реши пример.",s,nums(ans,4),ans)}},
+ seq:{t:"Ряды чисел",i:"🔢",g:l=>{const d=R(2,[3,5,9][l-1]),a=R(1,10);let s=[0,1,2,3,4].map(i=>a+d*i);if(l===3&&Math.random()<.5){let v=a;s=[0,1,2,3,4].map(i=>(v+=i*2))}else if(l>1&&Math.random()<.4)s.reverse();const ans=s[4];return T("Какое число следующее?",s.slice(0,4).join(",  ")+",  ❓",nums(ans,4),ans)}},
+ mult:{t:"Умножение",i:"✖️",g:l=>{const a=R(2,[3,5,9][l-1]),b=R(2,[5,7,9][l-1]),ans=a*b;return T("Сколько получится?",`${a} × ${b} = ❓`,nums(ans,4),ans)}},
+ word:{t:"Задачи",i:"📘",g:l=>{const who=mix(["Амина","Тимур","Саша","Лола","Миша","Даша"]),a=R(5,9+l*4),b=R(2,4+l);const Q=[
+   [`Орехов в корзине было ${a}. Белка принесла ещё ${b}. Сколько орехов стало?`,a+b],
+   [`На ветке сидело ${a} птиц. Улетело ${b}. Сколько птиц осталось?`,a-b],
+   [`Имя: ${who[0]}. Наклеек: ${a}. Имя: ${who[1]}. Наклеек на ${b} больше. Сколько наклеек у второго ребёнка?`,a+b],
+   [`В ${b} коробках по ${l+4} карандашей. Сколько всего карандашей?`,b*(l+4)],
+   [`В автобусе ехали ${a} человек. Вышли ${b}, а зашли ${l+1}. Сколько людей теперь в автобусе?`,a-b+l+1]];const q=pick(Q);return T(q[0],"🤔",nums(q[1],4),q[1])}},
+ logic:{t:"Кто самый",i:"🧠",g:l=>{const n=mix(["Амина","Тимур","Саша","Лола","Миша","Даша"]).slice(0,3),[w,adj,opp]=pick([["выше","высокий","низкий"],["старше","старший","младший"],["быстрее","быстрый","медленный"]]),low=Math.random()<.5,f=[`${n[0]} ${w}, чем ${n[1]}.`,`${n[1]} ${w}, чем ${n[2]}.`];return T(`${(l>1?mix(f):f).join(" ")} Кто самый ${low?opp:adj}?`,"🧐",mix(n),low?n[2]:n[0])}},
+ matrix:{t:"Узоры",i:"🔷",g:l=>{const s=mix(["🔺","🟦","🟡","⭐","💚","🌙"]).slice(0,3),sh=l===1?0:pick([1,2]),g=[0,1,2].map(r=>[0,1,2].map(c=>l===1?s[c]:s[(c+r*sh)%3])),h=l===3?R(0,8):8,ans=g[h/3|0][h%3],cells=g.flat().map((x,i)=>`<span>${i===h?"❓":x}</span>`).join("");return T("Какой фигуры не хватает?",`<div class="mx" style="grid-template-columns:repeat(3,64px)">${cells}</div>`,mix(s),ans)}},
+ clock:{t:"Часы",i:"🕒",g:l=>{const h=R(1,12),m=pick([[0],[0,30],[0,15,30,45]][l-1]),f=(h,m)=>`${h}:${String(m).padStart(2,"0")}`,hand=(deg,len,w)=>`<line x1="60" y1="60" x2="${60+len*Math.sin(deg*Math.PI/180)}" y2="${60-len*Math.cos(deg*Math.PI/180)}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"/>`,dig=Array.from({length:12},(_,i)=>`<text x="${60+43*Math.sin((i+1)*Math.PI/6)}" y="${64-43*Math.cos((i+1)*Math.PI/6)}" text-anchor="middle" font-size="11" fill="currentColor">${i+1}</text>`).join(""),ans=f(h,m),o=new Set([ans]);while(o.size<4)o.add(f(R(1,12),pick([0,15,30,45])));return T("Который час?",`<svg viewBox="0 0 120 120" width="220" height="220"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3"/>${dig}${hand(h*30+m/2,25,5)}${hand(m*6,36,3)}</svg>`,mix([...o]),ans)}},
+ memory:{t:"Память",i:"🃏",memory:l=>[6,8,10][l-1]}
+};
+const AGES={small:{label:"4–5 лет",tasks:SMALL},big:{label:"7–8 лет",tasks:BIG}};
+
+// ---------- state ----------
+const KEY="umka-v1";let db={},sound=true,age,timer;
+try{db=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const stat=(a,k)=>db[a+"."+k]||(db[a+"."+k]={lvl:1,stars:0,ok:0,all:0});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const stars=a=>Object.keys(AGES[a].tasks).reduce((s,k)=>s+stat(a,k).stars,0);
+const app=document.getElementById("app");
+function speak(t){try{if(!sound)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ru-RU";u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("ru"));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function beep(good){if(!sound)return;try{const c=beep.c||(beep.c=new AudioContext());(good?[660,880]:[220]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(c.destination);o.start(c.currentTime+i*.12);o.stop(c.currentTime+i*.12+.14)})}catch(e){}}
+function draw(html){clearTimeout(timer);app.innerHTML=html;scrollTo(0,0)}
+const on=(sel,fn)=>app.querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>fn(b,i));
+const soundBtn=()=>`<button id="snd">${sound?"🔊 Звук есть":"🔇 Без звука"}</button>`;
+const bindSound=()=>on("#snd",b=>{sound=!sound;if(!sound)try{speechSynthesis.cancel()}catch(e){}b.textContent=sound?"🔊 Звук есть":"🔇 Без звука"});
+
+function home(){draw(`<div class="bar"><h1>Умная поляна</h1>${soundBtn()}</div><p class="soft">Кто сегодня играет?</p>
+<div class="grid">${Object.entries(AGES).map(([k,a])=>`<button class="big" data-a="${k}">${HERO[k].svg}<h2>${a.label}</h2><small>${HERO[k].name} · ⭐ ${stars(k)}</small></button>`).join("")}</div>
+<p style="margin-top:32px"><button id="par">Успехи детей</button></p>`);
+ on("[data-a]",b=>{age=b.dataset.a;menu();speak("Привет! Выбирай игру.")});on("#par",parents);bindSound()}
+
+function menu(){draw(`<div class="bar"><button id="back">← Назад</button><b>⭐ ${stars(age)}</b>${soundBtn()}</div>
+<div class="hero">${HERO[age].svg}<div class="say">${HERO[age].name}: выбирай игру!</div></div>
+<div class="grid">${Object.entries(AGES[age].tasks).map(([k,t])=>`<button class="big" data-k="${k}"><span class="ico">${t.i}</span><h2>${t.t}</h2><small>Уровень ${stat(age,k).lvl} · ⭐ ${stat(age,k).stars}</small></button>`).join("")}</div>`);
+ on("[data-k]",b=>play(b.dataset.k));on("#back",home);bindSound()}
+
+const TOTAL=8;
+function play(k){const task=AGES[age].tasks[k];if(task.memory)return memory(k);
+ const st=stat(age,k),marks=[];let n=0,prev="";
+ function step(){if(n===TOTAL)return finish(k,marks.filter(m=>m==="g").length);
+  let q,key,tries=0;do{q=task.g(st.lvl);key=q.say+q.show+q.ans}while(key===prev&&++tries<20);prev=key;let missed=false,done=false;
+  const long=q.opts.some(o=>String(o).length>6);
+  draw(`<div class="bar"><button id="back">← Игры</button><div class="dots">${Array.from({length:TOTAL},(_,i)=>`<i class="${marks[i]||""}"></i>`).join("")}</div>${soundBtn()}</div>
+  <div class="hero">${HERO[age].svg}<div class="say">${q.say}</div><button id="rep" aria-label="Повторить задание">🔁</button></div>
+  <div class="stage"><div class="show">${q.show}</div><div class="opts">${q.opts.map(o=>`<button style="${long?"font-size:30px":""}">${o}</button>`).join("")}</div></div>`);
+  speak(q.say);on("#back",menu);on("#rep",()=>{sound=true;speak(q.say)});bindSound();
+  on(".opts button",(b,i)=>{if(done)return;const good=q.opts[i]===q.ans;beep(good);
+   if(!good){b.classList.add("no");b.disabled=true;missed=true;speak("Попробуй ещё раз");return}
+   done=true;b.classList.add("ok");app.querySelector(".hero").classList.add("happy");st.all++;if(!missed)st.ok++;marks.push(missed?"y":"g");n++;save();
+   speak(pick(["Молодец!","Отлично!","Верно!","Умница!"]));timer=setTimeout(step,1300)})}
+ step()}
+
+function memory(k){const st=stat(age,k),pairs=AGES[age].tasks[k].memory(st.lvl),cards=[...ANIM,...FOOD];
+ const set=mix(cards).slice(0,pairs),deck=mix([...set,...set]);let open=[],found=0,moves=0,lock=false;
+ draw(`<div class="bar"><button id="back">← Игры</button>${soundBtn()}</div><div class="hero">${HERO[age].svg}<div class="say">Найди одинаковые картинки.</div></div>
+ <div class="stage"><div class="mem">${deck.map(()=>`<button aria-label="Карточка">❔</button>`).join("")}</div></div>`);
+ speak("Найди одинаковые картинки.");on("#back",menu);bindSound();
+ on(".mem button",(b,i)=>{if(lock||b.dataset.open)return;b.dataset.open=1;b.textContent=deck[i];open.push([b,i]);if(open.length<2)return;
+  moves++;const[[a,x],[c,y]]=open;open=[];
+  if(deck[x]===deck[y]){beep(true);a.classList.add("ok");c.classList.add("ok");a.style.fontSize=c.style.fontSize="46px";if(++found===pairs){st.all++;const clean=moves<=pairs*2;if(clean)st.ok++;save();timer=setTimeout(()=>finish(k,clean?TOTAL:5),900)}}
+  else{lock=true;setTimeout(()=>{[a,c].forEach(e=>{e.textContent="❔";delete e.dataset.open});lock=false},900)}})}
+
+function finish(k,good){const st=stat(age,k),got=good>=7?3:good>=5?2:1,up=got===3&&st.lvl<3;st.stars+=got;if(up)st.lvl++;else if(good<3&&st.lvl>1)st.lvl--;save();
+ const msg=up?"Новый уровень!":got>1?"Отличная работа!":"Молодец, что дошёл до конца!";
+ draw(`<div class="stage"><div class="hero happy" style="justify-content:center">${HERO[age].svg}</div><h2>${msg}</h2><div class="show">${"⭐".repeat(got)}</div>
+ <div class="opts"><button id="again" style="font-size:22px">Ещё раз</button><button id="back" style="font-size:22px">Другая игра</button></div></div>`);
+ speak(msg);on("#again",()=>play(k));on("#back",menu);
+ for(let i=0;i<30;i++){const c=document.createElement("span");c.className="confetti";c.textContent=pick(["⭐","🎉","🎈","✨"]);c.style.left=R(0,95)+"%";c.style.animationDelay=Math.random()+"s";document.body.append(c);setTimeout(()=>c.remove(),3500)}}
+
+function parents(){draw(`<div class="bar"><button id="back">← Назад</button><h2>Успехи детей</h2></div>
+${Object.entries(AGES).map(([a,g])=>`<div class="stage"><h2>${g.label}</h2><div style="overflow-x:auto"><table><tr><th>Игра</th><th>Уровень</th><th>Решено</th><th>С первой попытки</th></tr>${Object.entries(g.tasks).map(([k,t])=>{const s=stat(a,k);return`<tr><td>${t.t}</td><td>${s.lvl}</td><td>${s.all}</td><td>${s.all?Math.round(s.ok/s.all*100)+"%":"—"}</td></tr>`}).join("")}</table></div></div>`).join("")}
+<p class="soft">Успехи хранятся только в этом браузере.</p>`);on("#back",home)}
+home();
+</script>
+
+</body>
+</html>
