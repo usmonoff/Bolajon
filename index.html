@@ -2,12 +2,13 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>body{margin:0}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>body{margin:0}*{box-sizing:border-box}</style>
 </head>
 <body>
 <title>Умная поляна</title>
-<meta name="claude:search" content="Игры на логику и счёт для детей 4–5 и 7–8 лет на русском. Ребёнок выбирает героя, решает задания мышкой и собирает звёзды. Есть озвучка и страница успехов для родителей.">
+<meta name="claude:search" content="Игры на логику и счёт для детей от 2 до 13 лет и взрослых на русском. Игрок выбирает возраст, решает задания мышкой и собирает звёзды. Есть озвучка и страница успехов для родителей.">
 <style>
 /* layout: one centred play field; home = two hero cards, then topic grid, then one task at a time */
 :root{--sky:#dff1fb;--card:#fff;--ink:#1d2b45;--soft:#5b6b87;--sun:#ffb703;--leaf:#2a9d55;--berry:#e5484d;--line:#c5dcea;--grass:#b9e4a5;
@@ -45,6 +46,33 @@ button:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 .happy svg{animation:jump .6s 2!important}
 .confetti{position:fixed;top:-30px;font-size:28px;pointer-events:none;animation:fall 2.2s linear forwards}
 table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:2px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.sec{margin:32px 0 14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{position:relative;padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:24px}
+.pic{font-size:72px;height:130px;display:grid;place-items:center}
+.name{padding:14px 12px}
+.pct{position:absolute;top:108px;right:10px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--card);border:3px solid var(--line)}
+.pct.full{background:var(--sun);border-color:var(--sun);color:#1d2b45}
+body{--h:205;background:linear-gradient(hsl(var(--h) 85% 92%) 55%,hsl(calc(var(--h) + 90) 70% 84%));background-attachment:fixed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(hsl(var(--h) 40% 13%),hsl(calc(var(--h) + 90) 35% 16%));background-attachment:fixed}}
+:root[data-theme="dark"] body{background:linear-gradient(hsl(var(--h) 40% 13%),hsl(calc(var(--h) + 90) 35% 16%));background-attachment:fixed}
+.opts button.c0,.opts button.c1,.opts button.c2,.opts button.c3,.opts button.c4{color:#1d2b45;background:#ffe3e3;border-color:#ffa8a8}
+.opts button.c1{background:#d0ebff;border-color:#74c0fc}.opts button.c2{background:#fff3bf;border-color:#ffd43b}.opts button.c3{background:#d3f9d8;border-color:#69db7c}.opts button.c4{background:#e5dbff;border-color:#b197fc}
+.opts button.ok{background:var(--leaf);border-color:var(--leaf);color:#fff}.opts button.no{border-color:var(--berry);opacity:.45}
+.opts button.long{font-size:22px;max-width:100%;min-height:64px}
+.txt{font-size:20px;line-height:1.7;text-align:left;display:inline-block}
+.su{display:inline-grid;grid-template-columns:repeat(4,58px);gap:4px}.su span{height:58px;display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;font-size:30px}.su .alt{background:hsl(var(--h) 70% 55% / .2)}
+.hpic svg{width:104px;height:104px}.age{display:block;font-size:20px}.name small{color:var(--soft);font-size:14px}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (hover:none){button:hover{transform:none}}
+@media (max-width:600px){
+main{padding-block:12px 32px;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:24px}h2{font-size:19px}.bar{margin-bottom:12px;gap:8px}.bar button{padding:8px 12px;font-size:15px}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pic{height:96px;font-size:52px}.pct{top:74px;width:40px;height:40px;font-size:11px}.name{padding:14px 6px 10px;font-size:15px}.hpic svg{width:80px;height:80px}.age{font-size:16px}
+.hero{gap:8px}.hero svg{width:56px;height:56px}.say{font-size:17px;padding:10px 12px}.hero button{padding:8px 10px}
+.stage{padding:16px 10px;border-radius:20px}.opts{gap:10px;margin-top:16px}.opts button{min-width:76px;min-height:72px;font-size:28px;padding:8px 12px}.opts button.long{font-size:18px;width:100%}
+.dots i{width:12px;height:12px}.dots{order:3;width:100%;justify-content:center}
+.mem{gap:8px}.mem button{height:80px;font-size:36px}.mx span{width:52px;height:52px;font-size:28px}.txt{font-size:17px}td,th{padding:6px 4px;font-size:14px}}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes jump{50%{transform:translateY(-28px) rotate(8deg)}}
 @keyframes pop{50%{transform:scale(1.2)}}
@@ -96,12 +124,119 @@ const BIG={
  clock:{t:"Часы",i:"🕒",g:l=>{const h=R(1,12),m=pick([[0],[0,30],[0,15,30,45]][l-1]),f=(h,m)=>`${h}:${String(m).padStart(2,"0")}`,hand=(deg,len,w)=>`<line x1="60" y1="60" x2="${60+len*Math.sin(deg*Math.PI/180)}" y2="${60-len*Math.cos(deg*Math.PI/180)}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round"/>`,dig=Array.from({length:12},(_,i)=>`<text x="${60+43*Math.sin((i+1)*Math.PI/6)}" y="${64-43*Math.cos((i+1)*Math.PI/6)}" text-anchor="middle" font-size="11" fill="currentColor">${i+1}</text>`).join(""),ans=f(h,m),o=new Set([ans]);while(o.size<4)o.add(f(R(1,12),pick([0,15,30,45])));return T("Который час?",`<svg viewBox="0 0 120 120" width="220" height="220"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="3"/>${dig}${hand(h*30+m/2,25,5)}${hand(m*6,36,3)}</svg>`,mix([...o]),ans)}},
  memory:{t:"Память",i:"🃏",memory:l=>[6,8,10][l-1]}
 };
-const AGES={small:{label:"4–5 лет",tasks:SMALL},big:{label:"7–8 лет",tasks:BIG}};
+
+// ---------- quizzes: [question, right answer, wrong, wrong] ----------
+const Q=(t,i,list)=>({t,i,pool:list.map(x=>x.split("|"))});
+const RIDDLES=Q("Загадки про животных","🦒",["Кто говорит «мяу»?|🐱|🐶|🐸","Кто даёт нам молоко?|🐄|🐰|🐟","У кого очень длинная шея?|🦒|🐘|🐻","У кого есть хобот?|🐘|🦊|🐢","Кто делает мёд?|🐝|🦋|🐞","Кто чёрный и белый в полоску?|🦓|🐯|🐼","Кто носит домик на спине?|🐌|🐭|🐵","Кто говорит «ква»?|🐸|🐔|🐷","Кто несёт яйца в курятнике?|🐔|🐴|🐺","Кто прыгает и носит малыша в сумке?|🦘|🐿️|🦔"]);
+const WORLD={
+ cats:Q("Кошки","🐱",["Как называют детёныша кошки?|котёнок|щенок|телёнок","Что помогает кошке ощущать всё вокруг в темноте?|усы|хвост|лапы","Какая кошка самая крупная?|тигр|рысь|гепард","Кто из кошек бегает быстрее всех?|гепард|лев|домашняя кошка","У кого из кошек кисточки на ушах?|у рыси|у тигра|у пантеры","Как называется семья львов?|прайд|стая рыб|табун"]),
+ dogs:Q("Собаки","🐶",["Как называют детёныша собаки?|щенок|котёнок|жеребёнок","Какое чутьё у собаки особенно сильное?|нюх|вкус|зрение на цвета","Как собака охлаждается в жару?|часто дышит, высунув язык|машет ушами|меняет цвет","Какая собака возит упряжки по снегу?|хаски|такса|пудель","У какой собаки длинное тело и короткие лапы?|у таксы|у овчарки|у борзой","Кто помогает незрячему человеку ходить по улице?|собака-поводырь|гончая|ездовая собака"]),
+ rodents:Q("Грызуны","🐹",["Что у грызунов растёт всю жизнь?|передние зубы|уши|лапы","Где хомяк переносит запасы еды?|за щеками|в сумке на животе|на спине","Кто из грызунов строит плотины?|бобр|мышь|белка","Какой грызун самый крупный?|капибара|хомяк|крыса","У кого из грызунов длинные иглы?|у дикобраза|у бурундука|у суслика","У кого на спине тёмные полоски?|у бурундука|у бобра|у хомяка"]),
+ dino:Q("Динозавры","🦖",["Как появлялись на свет детёныши динозавров?|из яиц|из семян|из коконов","У кого было три рога на голове?|у трицератопса|у диплодока|у стегозавра","У кого была очень длинная шея?|у диплодока|у тираннозавра|у трицератопса","Что ел тираннозавр?|мясо|траву|только рыбу","Кто изучает динозавров по окаменелостям?|палеонтолог|астроном|повар","У кого на спине были большие пластины?|у стегозавра|у велоцираптора|у тираннозавра","Кто сегодня считается потомком динозавров?|птицы|лягушки|кошки"]),
+ sharks:Q("Акулы","🦈",["Акула — это кто?|рыба|зверь|птица","Чем дышит акула?|жабрами|лёгкими|носом","Какая акула самая большая?|китовая|белая|акула-молот","Чем питается китовая акула?|планктоном|тюленями|водорослями с камней","Из чего состоит скелет акулы?|из хрящей|из камня|из дерева","Что бывает, когда акула теряет зуб?|вырастает новый|остаётся дырка|зуб приклеивается"]),
+ myth:Q("Мифы и легенды","🐉",["Как зовут крылатого коня из греческих мифов?|Пегас|Феникс|Цербер","Кто наполовину человек, а наполовину конь?|кентавр|русалка|гном","Какая птица возрождается из пепла?|Феникс|павлин|сова","Кто был богом грома у древних греков?|Зевс|Посейдон|Аполлон","Кто был богом морей у древних греков?|Посейдон|Зевс|Гермес","У кого вместо волос были змеи?|у Медузы Горгоны|у Афины|у русалки","Кто жил в лабиринте?|Минотавр|Пегас|циклоп"])};
+
+// ---------- cubes and shades ----------
+function cubes(n,h){const g=[];for(let x=0;x<n;x++){g[x]=[];for(let y=0;y<n;y++){const max=Math.min(x?g[x-1][y]:h,y?g[x][y-1]:h);g[x][y]=x||y?R(Math.min(1,max),max):R(2,h)}}
+ const W=30,H=17,C=30,poly=(p,c)=>`<polygon points="${p}" fill="${c}" stroke="#1d2b45" stroke-width="1.5"/>`;let out="",sum=0;
+ for(let x=0;x<n;x++)for(let y=0;y<n;y++)for(let z=0;z<g[x][y];z++){sum++;const X=150+(x-y)*W,Y=130+(x+y)*H-z*C;
+  out+=poly(`${X},${Y-C} ${X+W},${Y-C+H} ${X},${Y-C+2*H} ${X-W},${Y-C+H}`,"#ffd666")+poly(`${X-W},${Y-C+H} ${X},${Y-C+2*H} ${X},${Y+2*H} ${X-W},${Y+H}`,"#f59f00")+poly(`${X+W},${Y-C+H} ${X},${Y-C+2*H} ${X},${Y+2*H} ${X+W},${Y+H}`,"#d9730d")}
+ return{sum,svg:`<svg viewBox="0 0 300 300" width="280" style="max-width:100%">${out}</svg>`}}
+const cubeTask=cfg=>({t:"Кубики",i:"🧊",g:l=>{const[n,h]=cfg[l-1],c=cubes(n,h);return T("Сколько здесь кубиков? Посчитай и те, что спрятаны снизу.",c.svg,nums(c.sum,3,1),c.sum)}});
+const shade={t:"Оттенки",i:"🎨",g:l=>{const hue=pick([0,35,120,200,230,285]),step=[14,11,8][l-1],sw=(i,w=56)=>`<span style="display:inline-block;width:${w}px;height:56px;border-radius:12px;vertical-align:middle;background:hsl(${hue} 70% ${82-i*step}%)"></span>`,h=R(0,4),o=mix([0,1,2,3,4].filter(i=>i!==h)).slice(0,2);
+ return T("Какого оттенка не хватает в ряду?",[0,1,2,3,4].map(i=>i===h?"❓":sw(i)).join(" "),mix([h,...o]).map(i=>sw(i,70)),sw(h,70))}};
+
+SMALL.cubes=cubeTask([[2,2],[2,3],[3,2]]);SMALL.shade=shade;SMALL.riddles=RIDDLES;
+BIG.cubes=cubeTask([[2,3],[3,3],[3,4]]);BIG.shade=shade;Object.assign(BIG,WORLD);
+const SECTIONS={small:[["Логика",["odd","next","pair"]],["Математика",["count","more"]],["Внимание и память",["memory","shade"]],["3D-мышление",["cubes"]],["Окружающий мир",["riddles"]]],
+ big:[["Логика",["logic","matrix"]],["Математика",["math","seq","mult","word","clock"]],["Внимание и память",["memory","shade"]],["3D-мышление",["cubes"]],["Окружающий мир",["cats","dogs","rodents","dino","sharks"]],["Мифы и легенды",["myth"]]]};
+const percent=(a,k)=>{const t=AGES[a].tasks[k],s=stat(a,k);return Math.min(100,Math.round(t.pool?(s.seen||[]).length/t.pool.length*100:s.all/(t.memory?3:24)*100))};
+// ---------- more heroes ----------
+const face=(y=66)=>eye(47,y)+eye(73,y)+`<path d="M50 ${y+14}q10 9 20 0" stroke="#1d2b45" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+const art=b=>`<svg viewBox="0 0 120 120" aria-hidden="true">${b}</svg>`;
+Object.assign(HERO,{
+ a2:{name:"Цыплёнок Боня",svg:art(`<path d="M52 26q4-20 14-8q-2-16 8-8l-8 18z" fill="#f59f00"/><circle cx="60" cy="68" r="44" fill="#ffd43b"/>${face(58)}<path d="M52 72h16l-8 12z" fill="#f76707"/>`)},
+ a6:{name:"Котик Пиксель",svg:art(`<path d="M20 58 22 12l30 22zM100 58 98 12 68 34z" fill="#f08c00"/><circle cx="60" cy="68" r="43" fill="#ffa94d"/>${face()}<path d="M8 66l22 5M8 84l22-4M112 66l-22 5M112 84l-22-4" stroke="#1d2b45" stroke-width="2"/>`)},
+ a10:{name:"Сова Умка",svg:art(`<path d="M22 40 22 12l24 16h28l24-16v28z" fill="#7048e8"/><ellipse cx="60" cy="70" rx="42" ry="44" fill="#845ef7"/><circle cx="43" cy="56" r="17" fill="#fff"/><circle cx="77" cy="56" r="17" fill="#fff"/>${eye(43,56)}${eye(77,56)}<path d="M52 70h16l-8 14z" fill="#ffb703"/>`)},
+ a12:{name:"Пришелец Зум",svg:art(`<path d="M42 30 30 8M78 30 90 8" stroke="#2b8a3e" stroke-width="5"/><circle cx="30" cy="8" r="7" fill="#f06595"/><circle cx="90" cy="8" r="7" fill="#f06595"/><ellipse cx="60" cy="70" rx="46" ry="42" fill="#69db7c"/>${face()}`)},
+ adult:{name:"Лис Мудрец",svg:art(`<path d="M14 62 18 10l34 26zM106 62 102 10 68 36z" fill="#d9480f"/><path d="M16 56q44-44 88 0L60 112z" fill="#f76707"/><path d="M24 74q22-4 36 38Q74 70 96 74L60 112z" fill="#fff4e6"/>${eye(44,60)}${eye(76,60)}<ellipse cx="60" cy="100" rx="8" ry="6" fill="#1d2b45"/>`)}});
+
+// ---------- word banks ----------
+const NAMES=["Амина","Тимур","Саша","Лола","Миша","Даша","Рустам","Соня"];
+const bank=(t,i,list)=>Q(t,i,list);
+const opt4=(ans,pool)=>mix([ans,...mix([...new Set(pool)].filter(x=>x!==ans)).slice(0,3)]);
+const G=(t,i,g)=>({t,i,g});
+
+// ---------- 2–3 years ----------
+const COLORS=[["красный","#e03131"],["синий","#1c7ed6"],["жёлтый","#fcc419"],["зелёный","#2f9e44"],["оранжевый","#f76707"],["фиолетовый","#7048e8"]];
+const blob=c=>`<span style="display:inline-block;width:70px;height:70px;border-radius:50%;background:${c}"></span>`;
+const NAMED=[["кошку","🐱"],["собаку","🐶"],["зайца","🐰"],["медведя","🐻"],["лягушку","🐸"],["корову","🐄"],["слона","🐘"],["машину","🚗"],["мяч","⚽"],["яблоко","🍎"],["банан","🍌"],["солнце","☀️"],["цветок","🌷"],["рыбку","🐟"],["шарик","🎈"],["дом","🏠"]];
+const TOD={
+ color:G("Цвета","🎨",()=>{const c=mix(COLORS).slice(0,3),x=c[0];return T(`Нажми на ${x[0]} круг.`,"👇",mix(c.map(v=>blob(v[1]))),blob(x[1]))}),
+ find:G("Найди","🔎",()=>{const c=mix(NAMED).slice(0,3);return T(`Где ${c[0][1]==="☀️"?"солнце":c[0][0]==="дом"?"дом":c[0][0].replace(/у$/,"а").replace(/ю$/,"я")}? Нажми.`,"👇",mix(c.map(v=>v[1])),c[0][1])}),
+ shape:G("Фигуры","🔷",()=>{const s=mix([["круг","🔵"],["квадрат","🟥"],["треугольник","🔺"],["звёздочку","⭐"],["сердечко","💚"]]).slice(0,3);return T(`Нажми на ${s[0][0]}.`,"👇",mix(s.map(v=>v[1])),s[0][1])}),
+ same:G("Такой же","👯",()=>{const s=mix([...ANIM,...RIDE,...TOY]).slice(0,3);return T("Найди такой же.",s[0],mix(s),s[0])}),
+ one:G("Один, два, три","☝️",l=>{const n=R(1,l>1?3:2),e=pick([...FOOD,...ANIM]);return T("Сколько тут? Посчитай.",e.repeat(n),[1,2,3],n)}),
+ memory:{t:"Пары",i:"🃏",memory:l=>[2,2,3][l-1]}};
+
+// ---------- logic generators ----------
+const order=(k)=>G("Кто самый","🏆",l=>{const size=k+(l>2?1:0),n=mix(NAMES).slice(0,size),[w,top,low]=pick([["выше","выше всех","ниже всех"],["старше","старше всех","младше всех"],["быстрее","быстрее всех","медленнее всех"]]),f=n.slice(0,-1).map((x,i)=>`${x} ${w}, чем ${n[i+1]}.`),down=Math.random()<.5;return T(`${mix(f).join(" ")} Кто ${down?low:top}?`,"🧐",mix(n),down?n[size-1]:n[0])});
+const CATS={фрукты:["яблоко","груша","банан","слива","персик","киви"],овощи:["морковь","лук","капуста","огурец","свёкла","картофель"],мебель:["стол","стул","шкаф","кровать","диван","кресло"],транспорт:["автобус","поезд","самолёт","трамвай","катер","велосипед"],инструменты:["молоток","пила","отвёртка","дрель","рубанок","клещи"],посуда:["тарелка","чашка","кастрюля","ложка","вилка","чайник"],птицы:["воробей","ворона","голубь","синица","сова","ласточка"],планеты:["Марс","Венера","Юпитер","Сатурн","Меркурий","Нептун"]};
+const oddWord=G("Лишнее слово","✂️",l=>{const[a,b]=mix(Object.keys(CATS)),x=pick(CATS[b]);return T("Какое слово лишнее?","🔍",mix([...mix(CATS[a]).slice(0,3+(l>2?1:0)),x]),x)});
+const scales=G("Весы","⚖️",l=>{const[x,y,z]=mix(FOOD),a=R(2,6+l*2),b=R(2,6+l*2),c=R(2,6+l*2),rows=[`${x} + ${x} = ${2*a}`,`${x} + ${y} = ${a+b}`];let ask=y,ans=b;if(l>1){rows.push(`${y} + ${z} = ${b+c}`);ask=z;ans=c}if(l>2){ask=`${z} + ${y} × ${x}`;ans=c+b*a}return T("Чему равен знак вопроса?",`${rows.join("<br>")}<br>${ask} = ❓`,nums(ans,4),ans)});
+const SOL=(()=>{const out=[],g=[];(function f(i){if(i===16)return out.push([...g]);const r=i>>2,c=i%4;for(let v=1;v<5;v++){if(g.slice(0,i).some((w,j)=>w===v&&(j>>2===r||j%4===c||((j>>2)>>1===r>>1&&(j%4)>>1===c>>1))))continue;g[i]=v;f(i+1)}})(0);return out})();
+const sudoku=G("Судоку","🧩",l=>{const s=pick(SOL),h=R(0,15),given=new Set(s.map((_,i)=>i));given.delete(h);for(const i of mix([...given])){if(given.size<=[13,9,6][l-1])break;given.delete(i);const fit=SOL.filter(t=>[...given].every(j=>t[j]===s[j]));if(fit.some(t=>t[h]!==s[h]))given.add(i)}
+ return T("Какое число вместо вопроса? В каждой строке, столбце и квадрате числа от 1 до 4 не повторяются.",`<div class="su">${s.map((v,i)=>`<span class="${((i>>3)+((i%4)>>1))%2?"alt":""}">${i===h?"❓":given.has(i)?v:""}</span>`).join("")}</div>`,[1,2,3,4],s[h])});
+const knights=G("Рыцари и лжецы","🛡️",l=>{const n=l>1?3:2,names=mix(NAMES).slice(0,n);for(;;){const st=names.map((_,i)=>{const j=pick([...Array(n).keys()].filter(x=>x!==i)),k=R(0,3);return[
+   [`${names[j]} говорит правду`,v=>v[j]],[`${names[j]} лжёт`,v=>!v[j]],[`среди нас ровно столько лжецов: 1`,v=>v.filter(x=>!x).length===1],[`среди нас есть хотя бы один лжец`,v=>v.some(x=>!x)]][k]});
+  const fit=[];for(let m=0;m<1<<n;m++){const v=names.map((_,i)=>!!(m>>i&1));if(st.every((s,i)=>s[1](v)===v[i]))fit.push(v)}
+  if(fit.length===1){const ans=fit[0].filter(Boolean).length;return T("Рыцари всегда говорят правду, лжецы всегда лгут. Сколько здесь рыцарей?",`<div class="txt">${names.map((x,i)=>`${x}: «${st[i][0]}».`).join("<br>")}</div>`,[...Array(n+1).keys()],ans)}}});
+const DIR=["север","восток","юг","запад"];
+const compass=G("Повороты","🧭",l=>{let d=R(0,3);const start=DIR[d],steps=Array.from({length:l+1},()=>pick([["направо",1],["налево",3],["кругом",2]]));steps.forEach(s=>d=(d+s[1])%4);return T(`Ты смотришь на ${start}. Повернись: ${steps.map(s=>s[0]).join(", ")}. Куда ты теперь смотришь?`,"🧭",[...DIR],DIR[d])});
+const DAYS=["понедельник","вторник","среда","четверг","пятница","суббота","воскресенье"];
+const week=G("Дни недели","📅",l=>{const d=R(0,6),n=R(2,[6,20,100][l-1]),ans=DAYS[(d+n)%7];return T(`Сегодня ${DAYS[d]}. Какой день недели будет через столько дней: ${n}?`,"📅",opt4(ans,DAYS),ans)});
+const WORDS=["книга","школа","ручка","лампа","ветер","берег","город","сахар","маска","парус","камень","дорога","молоко","окно","река","гора","снег","зима","лето","мост","плитка","дом"];
+const anagram=G("Анаграммы","🔤",()=>{const w=pick(WORDS.filter(x=>x.length>3));let s;do{s=mix([...w]).join("")}while(s===w);const key=x=>[...x].sort().join("");return T("Какое слово спрятано в этих буквах?",s.toUpperCase().split("").join(" "),opt4(w,WORDS.filter(x=>key(x)!==key(w))),w)});
+const ABC="абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
+const cipher=G("Шифр","🔐",l=>{const w=pick(WORDS),k=l>2?2:1,code=[...w].map(c=>ABC[(ABC.indexOf(c)+k)%33]).join("");return T(`Каждую букву заменили на букву, которая стоит в алфавите на ${k} дальше. Какое слово зашифровано?`,code.toUpperCase(),opt4(w,WORDS),w)});
+const hard=G("Хитрые ряды","🌀",l=>{const a=R(1,6),b=R(2,5),kind=R(0,l+1);let s;
+ if(kind===0)s=[0,1,2,3,4,5].map(i=>a*2**i);else if(kind===1)s=[0,1,2,3,4,5].map(i=>(a+i)**2);else if(kind===2){s=[a,b];while(s.length<6)s.push(s.at(-1)+s.at(-2))}else if(kind===3){s=[a];for(let i=1;i<6;i++)s.push(s[i-1]+i*b)}else s=[a,30,a+b,30-b,a+2*b,30-2*b];
+ const ans=s[5];return T("Какое число следующее?",s.slice(0,5).join(",  ")+",  ❓",nums(ans,4),ans)});
+const ops=G("Порядок действий","🧮",l=>{const a=R(2,9+l*5),b=R(2,9),c=R(2,9),[s,ans]=pick([[`${a} + ${b} × ${c}`,a+b*c],[`(${a} + ${b}) × ${c}`,(a+b)*c],[`${a*c} : ${c} + ${b}`,a+b]]);return T("Сколько получится?",s,nums(ans,4),ans)});
+const equation=G("Уравнения","✏️",l=>{const x=R(2,8+l*4),a=R(2,3+l*2),b=R(1,20),m=l>1&&Math.random()<.5;return T("Найди x.",`${a}x ${m?"−":"+"} ${b} = ${a*x+(m?-b:b)}`,nums(x,4),x)});
+const percentT=G("Проценты","％",l=>{const p=pick([[10,50],[10,20,25,50],[5,15,20,25,75]][l-1]),n=20*R(2,10*l),ans=n*p/100;return T("Сколько это?",`${p}% от ${n}`,nums(ans,4),ans)});
+const geo=G("Геометрия","📐",l=>{const a=R(3,6+l*4),b=R(2,a),area=Math.random()<.5,ans=area?a*b:2*(a+b);return T(`Прямоугольник со сторонами ${a} и ${b} метров. Найди ${area?"площадь":"периметр"}.`,"📐",nums(ans,4),ans)});
+const compare=G("Сравни","🐊",l=>{const max=[10,30,100][l-1],a=R(1,max),b=Math.random()<.2?a:R(1,max);return T("Какой знак нужен?",`${a} ❓ ${b}`,["<","=",">"],a<b?"<":a>b?">":"=")});
+const syll=G("Слоги","👏",()=>{const[w,e]=pick([["кот","🐱"],["дом","🏠"],["мяч","⚽"],["рыба","🐟"],["лиса","🦊"],["банан","🍌"],["машина","🚗"],["собака","🐶"],["корова","🐄"],["ракета","🚀"],["крокодил","🐊"],["черепаха","🐢"]]),ans=[...w].filter(c=>"аеёиоуыэюя".includes(c)).length;return T(`Сколько слогов в слове «${w}»?`,e,[1,2,3,4],ans)});
+const letter=G("Первая буква","🔠",()=>{const list=[["кот","🐱"],["дом","🏠"],["мяч","⚽"],["рыба","🐟"],["лиса","🦊"],["банан","🍌"],["слон","🐘"],["арбуз","🍉"],["пчела","🐝"],["зебра","🦓"]],[w,e]=pick(list),ans=w[0].toUpperCase();return T("С какой буквы начинается слово?",e,opt4(ans,list.map(x=>x[0][0].toUpperCase())),ans)});
+
+// ---------- knowledge ----------
+const analogy=bank("Аналогии","🔗",["Птица — гнездо. Пчела — ?|улей|нора|будка","Рука — перчатка. Нога — ?|носок|шапка|шарф","День — солнце. Ночь — ?|луна|туча|радуга","Врач — больница. Учитель — ?|школа|аптека|вокзал","Корова — телёнок. Лошадь — ?|жеребёнок|ягнёнок|козлёнок","Глаз — видеть. Ухо — ?|слышать|нюхать|ходить","Книга — читать. Песня — ?|петь|рисовать|копать","Зима — санки. Лето — ?|самокат|лыжи|коньки"]);
+const geography=bank("География","🌍",["Столица Австралии?|Канберра|Сидней|Мельбурн","Самый большой океан?|Тихий|Атлантический|Индийский","Самое глубокое озеро в мире?|Байкал|Ладога|Виктория","Самая высокая гора на Земле?|Эверест|Эльбрус|Килиманджаро","Столица Таджикистана?|Душанбе|Худжанд|Бохтар","На каком материке пустыня Сахара?|в Африке|в Азии|в Австралии","Самая большая по площади страна?|Россия|Канада|Китай","Столица Канады?|Оттава|Торонто|Монреаль"]);
+const space=bank("Космос","🚀",["Какая планета ближе всех к Солнцу?|Меркурий|Венера|Марс","Самая большая планета?|Юпитер|Сатурн|Земля","Какую планету называют красной?|Марс|Венера|Нептун","Кто первым полетел в космос?|Юрий Гагарин|Нил Армстронг|Герман Титов","Что такое Солнце?|звезда|планета|комета","Естественный спутник Земли?|Луна|Марс|МКС","Самая горячая планета?|Венера|Меркурий|Юпитер"]);
+const science=bank("Наука","🔬",["При скольких градусах Цельсия кипит вода при обычном давлении?|100|90|120","Что растения поглощают из воздуха на свету?|углекислый газ|гелий|водород","Что притягивает обычный магнит?|железо|дерево|стекло","Что быстрее?|свет|звук|самолёт","Какой орган перекачивает кровь?|сердце|печень|лёгкие","Самый большой орган человека?|кожа|мозг|желудок","Формула воды?|H₂O|CO₂|O₂"]);
+const tricky=bank("Задачи с подвохом","🕵️",["Ракетка и мяч стоят 110 рублей. Ракетка дороже мяча на 100. Сколько стоит мяч?|5 рублей|10 рублей|1 рубль","Кувшинки каждый день занимают вдвое больше места и за 48 дней покрывают весь пруд. За сколько дней они покроют половину?|за 47|за 24|за 46","5 станков делают 5 деталей за 5 минут. За сколько 100 станков сделают 100 деталей?|за 5 минут|за 100 минут|за 20 минут","На гонке ты обогнал бегуна, который шёл вторым. Какое место у тебя?|второе|первое|третье","В тёмном ящике носки двух цветов. Сколько достать, чтобы точно была пара?|3|2|4","Врач дал 3 таблетки: пить по одной каждые полчаса. На сколько их хватит?|на 1 час|на 1,5 часа|на 2 часа","У отца 5 дочерей, у каждой есть один родной брат. Сколько всего детей?|6|10|5","Улитка в колодце глубиной 10 м днём поднимается на 3 м, ночью сползает на 2 м. На какой день она выберется?|на 8-й|на 10-й|на 7-й","Бревно надо распилить на 6 частей. Сколько сделать распилов?|5|6|7","Двумя монетами набрано 15 рублей. Одна из них не 10 рублей. Какие это монеты?|10 и 5|7 и 8|13 и 2","За одной из трёх дверей приз. Ты выбрал дверь, ведущий открыл другую, пустую. Ведущий знает, где приз. Что выгоднее?|поменять дверь|оставить свою|всё равно","Сколько месяцев в году имеют 28 дней?|все 12|один|два","Кирпич весит 1 кг и ещё полкирпича. Сколько весит кирпич?|2 кг|1,5 кг|1 кг","Две матери и две дочери съели 3 яблока, каждая по одному. Их было:|трое|четверо|пятеро"]);
+
+// ---------- age groups ----------
+const pickT=(o,...k)=>Object.fromEntries(k.map(x=>[x,o[x]]));
+const memo=p=>({t:"Память",i:"🃏",memory:l=>p[l-1]});
+function group(label,sections){const tasks={},list=sections.map(([name,o])=>{Object.assign(tasks,o);return[name,Object.keys(o)]});return{label,tasks,list}}
+const A45=group("4–5 лет",[["Логика",{...pickT(SMALL,"odd","next","pair")}],["Математика",pickT(SMALL,"count","more")],["Внимание и память",pickT(SMALL,"memory","shade")],["3D-мышление",pickT(SMALL,"cubes")],["Окружающий мир",pickT(SMALL,"riddles")]]);
+const AGES2={
+ a2:group("2–3 года",[["Первые игры",TOD]]),
+ small:A45,
+ a6:group("6–7 лет",[["Логика",{odd:SMALL.odd,next:SMALL.next,matrix:BIG.matrix,order:order(3),sudoku,analogy,compass}],["Математика",{math:BIG.math,compare,seq:BIG.seq,clock:BIG.clock}],["Чтение",{letter,syll}],["Внимание и память",{memory:memo([4,6,8]),shade}],["3D-мышление",{cubes:cubeTask([[2,2],[2,3],[3,3]])}],["Окружающий мир",pickT(WORLD,"cats","dogs","dino")]]),
+ big:group("8–9 лет",[["Логика",{logic:order(3),matrix:BIG.matrix,sudoku,scales,oddWord,analogy,knights,compass,week,tricky}],["Математика",pickT(BIG,"math","seq","mult","word","clock")],["Слова",{anagram}],["Внимание и память",{memory:memo([6,8,10]),shade}],["3D-мышление",{cubes:BIG.cubes}],["Окружающий мир",pickT(WORLD,"cats","dogs","rodents","dino","sharks")],["Мифы и легенды",pickT(WORLD,"myth")]]),
+ a10:group("10–11 лет",[["Логика",{knights,sudoku,scales,order:order(4),hard,week,compass,cipher,tricky}],["Математика",{ops,mult:BIG.mult,equation,geo}],["Слова",{anagram,oddWord}],["3D-мышление",{cubes:cubeTask([[3,3],[3,4],[3,4]]),memory:memo([8,8,10])}],["Кругозор",{geography,space,science,myth:WORLD.myth}]]),
+ a12:group("12–13 лет",[["Логика",{knights,sudoku,scales,hard,order:order(5),cipher,tricky}],["Математика",{ops,equation,percent:percentT,geo}],["Слова",{anagram}],["3D-мышление",{cubes:cubeTask([[3,4],[3,4],[3,5]])}],["Кругозор",{geography,space,science}]]),
+ adult:group("Для взрослых",[["Логика",{tricky,knights,sudoku,scales,hard,order:order(5),cipher}],["Счёт в уме",{ops,percent:percentT,equation,geo}],["Тренировка мозга",{anagram,compass,week,memory:memo([8,10,10])}],["Эрудиция",{geography,space,science}]])};
+const START={a10:2,a12:2,adult:3,big:1};
+const AGES=AGES2;
 
 // ---------- state ----------
 const KEY="umka-v1";let db={},sound=true,age,timer;
 try{db=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-const stat=(a,k)=>db[a+"."+k]||(db[a+"."+k]={lvl:1,stars:0,ok:0,all:0});
+const stat=(a,k)=>db[a+"."+k]||(db[a+"."+k]={lvl:START[a]||1,stars:0,ok:0,all:0});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
 const stars=a=>Object.keys(AGES[a].tasks).reduce((s,k)=>s+stat(a,k).stars,0);
 const app=document.getElementById("app");
@@ -112,29 +247,33 @@ const on=(sel,fn)=>app.querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>fn(b,i
 const soundBtn=()=>`<button id="snd">${sound?"🔊 Звук есть":"🔇 Без звука"}</button>`;
 const bindSound=()=>on("#snd",b=>{sound=!sound;if(!sound)try{speechSynthesis.cancel()}catch(e){}b.textContent=sound?"🔊 Звук есть":"🔇 Без звука"});
 
-function home(){draw(`<div class="bar"><h1>Умная поляна</h1>${soundBtn()}</div><p class="soft">Кто сегодня играет?</p>
-<div class="grid">${Object.entries(AGES).map(([k,a])=>`<button class="big" data-a="${k}">${HERO[k].svg}<h2>${a.label}</h2><small>${HERO[k].name} · ⭐ ${stars(k)}</small></button>`).join("")}</div>
-<p style="margin-top:32px"><button id="par">Успехи детей</button></p>`);
+const HUE={a2:45,small:135,a6:28,big:212,a10:262,a12:172,adult:345};
+const tint=h=>{app.style.setProperty("--h",h);document.body.style.setProperty("--h",h)};
+function home(){tint(205);draw(`<div class="bar"><h1 class="logo">${[..."Умная поляна"].map((c,i)=>c===" "?" ":`<span style="color:hsl(${i*33} 75% 50%)">${c}</span>`).join("")}</h1>${soundBtn()}</div><p class="soft">Кто сегодня играет?</p>
+<div class="cards">${Object.entries(AGES).map(([k,a])=>`<button class="card" data-a="${k}"><span class="pic hpic" style="background:hsl(${HUE[k]} 85% 78%)">${HERO[k].svg}</span><span class="name"><b class="age">${a.label}</b><small>${HERO[k].name}<br>⭐ ${stars(k)}</small></span></button>`).join("")}</div>
+<p style="margin-top:28px"><button id="par">Успехи</button></p>`);
  on("[data-a]",b=>{age=b.dataset.a;menu();speak("Привет! Выбирай игру.")});on("#par",parents);bindSound()}
 
-function menu(){draw(`<div class="bar"><button id="back">← Назад</button><b>⭐ ${stars(age)}</b>${soundBtn()}</div>
+function menu(){tint(HUE[age]);let n=0;draw(`<div class="bar"><button id="back">← Назад</button><b>⭐ ${stars(age)}</b>${soundBtn()}</div>
 <div class="hero">${HERO[age].svg}<div class="say">${HERO[age].name}: выбирай игру!</div></div>
-<div class="grid">${Object.entries(AGES[age].tasks).map(([k,t])=>`<button class="big" data-k="${k}"><span class="ico">${t.i}</span><h2>${t.t}</h2><small>Уровень ${stat(age,k).lvl} · ⭐ ${stat(age,k).stars}</small></button>`).join("")}</div>`);
+${AGES[age].list.map(([name,keys])=>`<h2 class="sec">${name}</h2><div class="cards">${keys.map(k=>{const t=AGES[age].tasks[k],p=percent(age,k);return`<button class="card" data-k="${k}"><span class="pic" style="background:hsl(${(n++*47+HUE[age])%360} 85% 76%)">${t.i}</span><span class="pct${p===100?" full":""}">${p}%</span><span class="name">${t.t}</span></button>`}).join("")}</div>`).join("")}`);
  on("[data-k]",b=>play(b.dataset.k));on("#back",home);bindSound()}
 
 const TOTAL=8;
 function play(k){const task=AGES[age].tasks[k];if(task.memory)return memory(k);
  const st=stat(age,k),marks=[];let n=0,prev="";
- function step(){if(n===TOTAL)return finish(k,marks.filter(m=>m==="g").length);
-  let q,key,tries=0;do{q=task.g(st.lvl);key=q.say+q.show+q.ans}while(key===prev&&++tries<20);prev=key;let missed=false,done=false;
-  const long=q.opts.some(o=>String(o).length>6);
-  draw(`<div class="bar"><button id="back">← Игры</button><div class="dots">${Array.from({length:TOTAL},(_,i)=>`<i class="${marks[i]||""}"></i>`).join("")}</div>${soundBtn()}</div>
+ let queue=[];if(task.pool){const seen=st.seen||(st.seen=[]),all=task.pool.map((_,i)=>i);queue=[...mix(all.filter(i=>!seen.includes(i))),...mix(all.filter(i=>seen.includes(i)))]}
+ const size=age==="a2"?5:TOTAL,total=task.pool?Math.min(size,queue.length):size;
+ function step(){if(n===total)return finish(k,Math.round(marks.filter(m=>m==="g").length/total*TOTAL));
+  let q,key,tries=0,id;if(task.pool){id=queue[n];const[say,right,...wrong]=task.pool[id];q=T(say,task.i,mix([right,...wrong]),right)}else{do{q=task.g(st.lvl);key=q.say+q.show+q.ans}while(key===prev&&++tries<20);prev=key}let missed=false,done=false;
+  const long=q.opts.some(o=>String(o).length>6&&!String(o).startsWith("<"));
+  draw(`<div class="bar"><button id="back">← Игры</button><div class="dots">${Array.from({length:total},(_,i)=>`<i class="${marks[i]||""}"></i>`).join("")}</div>${soundBtn()}</div>
   <div class="hero">${HERO[age].svg}<div class="say">${q.say}</div><button id="rep" aria-label="Повторить задание">🔁</button></div>
-  <div class="stage"><div class="show">${q.show}</div><div class="opts">${q.opts.map(o=>`<button style="${long?"font-size:30px":""}">${o}</button>`).join("")}</div></div>`);
+  <div class="stage"><div class="show">${q.show}</div><div class="opts">${q.opts.map((o,i)=>`<button class="${String(o).startsWith("<")?"":"c"+i%5}${long?" long":""}">${o}</button>`).join("")}</div></div>`);
   speak(q.say);on("#back",menu);on("#rep",()=>{sound=true;speak(q.say)});bindSound();
   on(".opts button",(b,i)=>{if(done)return;const good=q.opts[i]===q.ans;beep(good);
    if(!good){b.classList.add("no");b.disabled=true;missed=true;speak("Попробуй ещё раз");return}
-   done=true;b.classList.add("ok");app.querySelector(".hero").classList.add("happy");st.all++;if(!missed)st.ok++;marks.push(missed?"y":"g");n++;save();
+   done=true;b.classList.add("ok");app.querySelector(".hero").classList.add("happy");st.all++;if(!missed)st.ok++;marks.push(missed?"y":"g");n++;if(task.pool&&!st.seen.includes(id))st.seen.push(id);save();
    speak(pick(["Молодец!","Отлично!","Верно!","Умница!"]));timer=setTimeout(step,1300)})}
  step()}
 
@@ -155,8 +294,8 @@ function finish(k,good){const st=stat(age,k),got=good>=7?3:good>=5?2:1,up=got===
  speak(msg);on("#again",()=>play(k));on("#back",menu);
  for(let i=0;i<30;i++){const c=document.createElement("span");c.className="confetti";c.textContent=pick(["⭐","🎉","🎈","✨"]);c.style.left=R(0,95)+"%";c.style.animationDelay=Math.random()+"s";document.body.append(c);setTimeout(()=>c.remove(),3500)}}
 
-function parents(){draw(`<div class="bar"><button id="back">← Назад</button><h2>Успехи детей</h2></div>
-${Object.entries(AGES).map(([a,g])=>`<div class="stage"><h2>${g.label}</h2><div style="overflow-x:auto"><table><tr><th>Игра</th><th>Уровень</th><th>Решено</th><th>С первой попытки</th></tr>${Object.entries(g.tasks).map(([k,t])=>{const s=stat(a,k);return`<tr><td>${t.t}</td><td>${s.lvl}</td><td>${s.all}</td><td>${s.all?Math.round(s.ok/s.all*100)+"%":"—"}</td></tr>`}).join("")}</table></div></div>`).join("")}
+function parents(){draw(`<div class="bar"><button id="back">← Назад</button><h2>Успехи</h2></div>
+${Object.entries(AGES).map(([a,g])=>`<div class="stage"><h2>${g.label}</h2><div style="overflow-x:auto"><table><tr><th>Игра</th><th>Уровень</th><th>Решено</th><th>С первой попытки</th></tr>${Object.entries(g.tasks).map(([k,t])=>{const s=stat(a,k);return`<tr><td>${t.t}</td><td>${t.pool?"—":s.lvl}</td><td>${s.all}</td><td>${s.all?Math.round(s.ok/s.all*100)+"%":"—"}</td></tr>`}).join("")}</table></div></div>`).join("")}
 <p class="soft">Успехи хранятся только в этом браузере.</p>`);on("#back",home)}
 home();
 </script>
