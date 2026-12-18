@@ -310,13 +310,16 @@ const tint=h=>{app.style.setProperty("--h",h);document.body.style.setProperty("-
 function home(){tint(205);draw(`<div class="bar"><h1 class="logo" style="--lh:${pick([350,22,145,200,262,320])}">Умная поляна</h1>${soundBtn()}</div><p class="soft">Кто сегодня играет?</p>
 <div class="cards ages">${Object.entries(AGES).map(([k,a])=>`<button class="card" data-a="${k}"><span class="pic hpic" style="background:hsl(${HUE[k]} 85% 78%)">${HERO[k].svg}</span><span class="name"><b class="age">${a.label}</b><small>${HERO[k].name}<br>⭐ ${stars(k)}</small></span></button>`).join("")}</div>
 <p style="margin-top:28px"><button id="par">Успехи</button></p>`);
- on("[data-a]",b=>{age=b.dataset.a;menu();speak("Привет! Выбирай игру.")});on("#par",parents);bindSound()}
+ on("[data-a]",b=>{age=b.dataset.a;history.pushState({d:1},"");menu();speak("Привет! Выбирай игру.")});on("#par",()=>{history.pushState({d:2},"");parents()});bindSound()}
 
 function menu(){tint(HUE[age]);let n=0;draw(`<div class="bar"><button id="back">← Назад</button><b>⭐ ${stars(age)}</b>${soundBtn()}</div>
 <div class="hero">${HERO[age].svg}<div class="say">${HERO[age].name}: выбирай игру!</div></div>
 ${AGES[age].list.map(([name,keys])=>`<h2 class="sec">${name}</h2><div class="cards">${keys.map(k=>{const t=AGES[age].tasks[k],p=percent(age,k);return`<button class="card" data-k="${k}"><span class="pic" style="background:hsl(${(n++*47+HUE[age])%360} 85% 76%)">${t.i}</span><span class="pct${p===100?" full":""}">${p}%</span><span class="name">${t.t}</span></button>`}).join("")}</div>`).join("")}`);
- on("[data-k]",b=>play(b.dataset.k));on("#back",home);bindSound()}
+ on("[data-k]",b=>{history.pushState({d:2},"");play(b.dataset.k)});on("#back",goBack);bindSound()}
 
+const goBack=()=>history.back();
+try{history.replaceState({d:0},"")}catch(e){}
+addEventListener("popstate",e=>{clearTimeout(timer);try{speechSynthesis.cancel()}catch(x){}(e.state&&e.state.d>0&&age)?menu():home()});
 const TOTAL=8;
 function play(k){const task=AGES[age].tasks[k];if(task.memory)return memory(k);
  const st=stat(age,k),marks=[];let n=0,prev="";
@@ -328,7 +331,7 @@ function play(k){const task=AGES[age].tasks[k];if(task.memory)return memory(k);
   draw(`<div class="bar"><button id="back">← Игры</button><div class="dots">${Array.from({length:total},(_,i)=>`<i class="${marks[i]||""}"></i>`).join("")}</div>${soundBtn()}</div>
   <div class="hero">${HERO[age].svg}<div class="say">${q.say}</div><button id="rep" aria-label="Повторить задание">🔁</button></div>
   <div class="stage"><div class="show">${q.show}</div><div class="opts">${q.opts.map((o,i)=>`<button class="${String(o).startsWith("<")?"":"c"+i%5}${long?" long":""}">${o}</button>`).join("")}</div></div>`);
-  speak(q.say);on("#back",menu);on("#rep",()=>{sound=true;speak(q.say)});bindSound();
+  speak(q.say);on("#back",goBack);on("#rep",()=>{sound=true;speak(q.say)});bindSound();
   on(".opts button",(b,i)=>{if(done)return;const good=q.opts[i]===q.ans;beep(good);
    if(!good){b.classList.add("no");b.disabled=true;missed=true;speak("Попробуй ещё раз");return}
    done=true;b.classList.add("ok");app.querySelector(".hero").classList.add("happy");st.all++;if(!missed)st.ok++;marks.push(missed?"y":"g");n++;if(task.pool&&!st.seen.includes(id))st.seen.push(id);save();
@@ -339,7 +342,7 @@ function memory(k){const st=stat(age,k),pairs=AGES[age].tasks[k].memory(st.lvl),
  const set=mix(cards).slice(0,pairs),deck=mix([...set,...set]);let open=[],found=0,moves=0,lock=false;
  draw(`<div class="bar"><button id="back">← Игры</button>${soundBtn()}</div><div class="hero">${HERO[age].svg}<div class="say">Найди одинаковые картинки.</div></div>
  <div class="stage"><div class="mem">${deck.map(()=>`<button aria-label="Карточка">❔</button>`).join("")}</div></div>`);
- speak("Найди одинаковые картинки.");on("#back",menu);bindSound();
+ speak("Найди одинаковые картинки.");on("#back",goBack);bindSound();
  on(".mem button",(b,i)=>{if(lock||b.dataset.open)return;b.dataset.open=1;b.textContent=deck[i];open.push([b,i]);if(open.length<2)return;
   moves++;const[[a,x],[c,y]]=open;open=[];
   if(deck[x]===deck[y]){beep(true);a.classList.add("ok");c.classList.add("ok");a.style.fontSize=c.style.fontSize="46px";if(++found===pairs){st.all++;const clean=moves<=pairs*2;if(clean)st.ok++;save();timer=setTimeout(()=>finish(k,clean?TOTAL:5),900)}}
@@ -349,12 +352,12 @@ function finish(k,good){const st=stat(age,k),got=good>=7?3:good>=5?2:1,up=got===
  const msg=up?"Новый уровень!":got>1?"Отличная работа!":"Молодец, что дошёл до конца!";
  draw(`<div class="stage"><div class="hero happy" style="justify-content:center">${HERO[age].svg}</div><h2>${msg}</h2><div class="show">${"⭐".repeat(got)}</div>
  <div class="opts"><button id="again" style="font-size:22px">Ещё раз</button><button id="back" style="font-size:22px">Другая игра</button></div></div>`);
- speak(msg);on("#again",()=>play(k));on("#back",menu);
+ speak(msg);on("#again",()=>play(k));on("#back",goBack);
  for(let i=0;i<30;i++){const c=document.createElement("span");c.className="confetti";c.textContent=pick(["⭐","🎉","🎈","✨"]);c.style.left=R(0,95)+"%";c.style.animationDelay=Math.random()+"s";document.body.append(c);setTimeout(()=>c.remove(),3500)}}
 
 function parents(){draw(`<div class="bar"><button id="back">← Назад</button><h2>Успехи</h2></div>
 ${Object.entries(AGES).map(([a,g])=>`<div class="stage"><h2>${g.label}</h2><div style="overflow-x:auto"><table><tr><th>Игра</th><th>Уровень</th><th>Решено</th><th>С первой попытки</th></tr>${Object.entries(g.tasks).map(([k,t])=>{const s=stat(a,k);return`<tr><td>${t.t}</td><td>${t.pool?"—":s.lvl}</td><td>${s.all}</td><td>${s.all?Math.round(s.ok/s.all*100)+"%":"—"}</td></tr>`}).join("")}</table></div></div>`).join("")}
-<p class="soft">Успехи хранятся только в этом браузере.</p>`);on("#back",home)}
+<p class="soft">Успехи хранятся только в этом браузере.</p>`);on("#back",goBack)}
 home();
 </script>
 
