@@ -91,6 +91,22 @@ h1{font-size:24px}h2{font-size:19px}.bar{margin-bottom:12px;gap:8px}.bar button{
 .ages .hpic svg{width:46px;height:46px;animation:none}
 .ages .name{padding:0;min-width:0;line-height:1.2}
 .ages .age{font-size:16px;white-space:nowrap}.ages .name small{font-size:12px;display:block;margin-top:2px}
+.cbw{margin:12px auto 0;width:var(--bw)}
+:root{--bw:min(calc(100vw - 32px),440px)}
+.cb{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:var(--bw);height:var(--bw);box-sizing:border-box;border-radius:14px;overflow:hidden;border:4px solid #8a5a2b;box-shadow:0 6px 0 #6b4220}
+.sq{overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;user-select:none;-webkit-user-select:none}
+.sq.l{background:#fdf1d0}.sq.d{background:#86c27e}
+.sq.lst{box-shadow:inset 0 0 0 80px rgba(255,214,51,.45)}.sq.sel{box-shadow:inset 0 0 0 80px rgba(255,190,0,.75)}.sq.hnt{box-shadow:inset 0 0 0 80px rgba(60,150,255,.5)}
+.sq.chk{background:radial-gradient(circle,#ff6b6b 25%,rgba(255,107,107,0) 75%),#fdf1d0}.sq.chk.d{background:radial-gradient(circle,#ff6b6b 25%,rgba(255,107,107,0) 75%),#86c27e}
+.sq.dot::after{content:"";position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(29,43,69,.38)}
+.sq.cap::after{content:"";position:absolute;inset:5%;border-radius:50%;border:4px solid rgba(229,72,77,.75)}
+.sq.star::before{content:"⭐";position:absolute;top:0;right:2px;font-size:calc(var(--bw)/8*.42);z-index:2;line-height:1}
+.p{font-weight:400;font-style:normal;line-height:1;font-size:calc(var(--bw)/8*.8);font-family:"Segoe UI Symbol","Noto Sans Symbols 2","Noto Sans Symbols","DejaVu Sans","Apple Symbols",serif;position:relative;z-index:1}
+.pw{color:#fff;-webkit-text-stroke:1.3px #1d2b45;paint-order:stroke fill;text-shadow:0 1px 2px rgba(0,0,0,.35)}.pb{color:#26324f}
+.sq.lst .p{animation:pop .3s}
+.rk,.fl{position:absolute;font:800 10px/1 var(--body);font-style:normal;color:#1d2b45;opacity:.55;z-index:0}.rk{left:3px;top:2px}.fl{right:3px;bottom:2px}
+.cbtn{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.cbtn button{padding:10px 14px;font-size:16px}
+.ages .age.w{white-space:normal;font-size:14px}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes jump{50%{transform:translateY(-28px) rotate(8deg)}}
 @keyframes pop{50%{transform:scale(1.2)}}
@@ -307,19 +323,20 @@ const bindSound=()=>on("#snd",b=>{sound=!sound;if(!sound)try{speechSynthesis.can
 
 const HUE={a2:45,small:135,a6:28,big:212,a10:262,a12:172,adult:345};
 const tint=h=>{app.style.setProperty("--h",h);document.body.style.setProperty("--h",h)};
-function home(){tint(205);draw(`<div class="bar"><h1 class="logo" style="--lh:${pick([350,22,145,200,262,320])}">Умная поляна</h1>${soundBtn()}</div><p class="soft">Кто сегодня играет?</p>
+function home(){tint(205);section="kids";draw(`<div class="bar"><h1 class="logo" style="--lh:${pick([350,22,145,200,262,320])}">Умная поляна</h1>${soundBtn()}</div><p class="soft">Кто сегодня играет?</p>
 <div class="cards ages">${Object.entries(AGES).map(([k,a])=>`<button class="card" data-a="${k}"><span class="pic hpic" style="background:hsl(${HUE[k]} 85% 78%)">${HERO[k].svg}</span><span class="name"><b class="age">${a.label}</b><small>${HERO[k].name}<br>⭐ ${stars(k)}</small></span></button>`).join("")}</div>
-<p style="margin-top:28px"><button id="par">Успехи</button></p>`);
- on("[data-a]",b=>{age=b.dataset.a;history.pushState({d:1},"");menu();speak("Привет! Выбирай игру.")});on("#par",()=>{history.pushState({d:2},"");parents()});bindSound()}
+<p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><button id="chs">♟️ Шахматы</button><button id="par">Успехи</button></p>`);
+ on("[data-a]",b=>{age=b.dataset.a;history.pushState({d:1},"");menu();speak("Привет! Выбирай игру.")});on("#par",()=>{history.pushState({d:2},"");parents()});on("#chs",()=>{history.pushState({d:1},"");chessMenu()});bindSound()}
 
 function menu(){tint(HUE[age]);let n=0;draw(`<div class="bar"><button id="back">← Назад</button><b>⭐ ${stars(age)}</b>${soundBtn()}</div>
 <div class="hero">${HERO[age].svg}<div class="say">${HERO[age].name}: выбирай игру!</div></div>
 ${AGES[age].list.map(([name,keys])=>`<h2 class="sec">${name}</h2><div class="cards">${keys.map(k=>{const t=AGES[age].tasks[k],p=percent(age,k);return`<button class="card" data-k="${k}"><span class="pic" style="background:hsl(${(n++*47+HUE[age])%360} 85% 76%)">${t.i}</span><span class="pct${p===100?" full":""}">${p}%</span><span class="name">${t.t}</span></button>`}).join("")}</div>`).join("")}`);
  on("[data-k]",b=>{history.pushState({d:2},"");play(b.dataset.k)});on("#back",goBack);bindSound()}
 
+let section="kids";
 const goBack=()=>history.back();
 try{history.replaceState({d:0},"")}catch(e){}
-addEventListener("popstate",e=>{clearTimeout(timer);try{speechSynthesis.cancel()}catch(x){}(e.state&&e.state.d>0&&age)?menu():home()});
+addEventListener("popstate",e=>{clearTimeout(timer);try{speechSynthesis.cancel()}catch(x){}(e.state&&e.state.d>0)?(section==="chess"?chessMenu():age?menu():home()):home()});
 const TOTAL=8;
 function play(k){const task=AGES[age].tasks[k];if(task.memory)return memory(k);
  const st=stat(age,k),marks=[];let n=0,prev="";
@@ -358,6 +375,224 @@ function finish(k,good){const st=stat(age,k),got=good>=7?3:good>=5?2:1,up=got===
 function parents(){draw(`<div class="bar"><button id="back">← Назад</button><h2>Успехи</h2></div>
 ${Object.entries(AGES).map(([a,g])=>`<div class="stage"><h2>${g.label}</h2><div style="overflow-x:auto"><table><tr><th>Игра</th><th>Уровень</th><th>Решено</th><th>С первой попытки</th></tr>${Object.entries(g.tasks).map(([k,t])=>{const s=stat(a,k);return`<tr><td>${t.t}</td><td>${t.pool?"—":s.lvl}</td><td>${s.all}</td><td>${s.all?Math.round(s.ok/s.all*100)+"%":"—"}</td></tr>`}).join("")}</table></div></div>`).join("")}
 <p class="soft">Успехи хранятся только в этом браузере.</p>`);on("#back",goBack)}
+// ===== CHESS ENGINE (0 = empty, 1..6 = P N B R Q K, white > 0, black < 0; index = rank-from-top*8 + file) =====
+const CH_N=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]],CH_K=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]],CH_B=[[-1,-1],[-1,1],[1,-1],[1,1]],CH_R=[[-1,0],[1,0],[0,-1],[0,1]];
+const CH_V=[0,100,320,330,500,900,0];
+const sqN=i=>"abcdefgh"[i&7]+(8-(i>>3)), sqI=n=>(n.charCodeAt(0)-97)+(8-+n[1])*8;
+function chFen(f){const[pl,tm="w",ca="-",ep="-",hm="0",fm="1"]=f.trim().split(/\s+/);const b=new Int8Array(64);let i=0;for(const ch of pl){if(ch==="/")continue;if(ch>="1"&&ch<="8"){i+=+ch;continue}const t="pnbrqk".indexOf(ch.toLowerCase())+1;b[i++]=ch===ch.toLowerCase()?-t:t}
+ let c=0;if(ca.includes("K"))c|=1;if(ca.includes("Q"))c|=2;if(ca.includes("k"))c|=4;if(ca.includes("q"))c|=8;
+ return{b,t:tm==="w"?1:-1,c,ep:ep==="-"?-1:sqI(ep),hm:+hm,fm:+fm}}
+const chStart=()=>chFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
+function chAtt(b,sq,by){const r=sq>>3,f=sq&7,pr=r+(by===1?1:-1);
+ if(pr>=0&&pr<8){if(f>0&&b[pr*8+f-1]===by)return true;if(f<7&&b[pr*8+f+1]===by)return true}
+ for(let i=0;i<8;i++){let rr=r+CH_N[i][0],ff=f+CH_N[i][1];if(rr>=0&&rr<8&&ff>=0&&ff<8&&b[rr*8+ff]===2*by)return true;rr=r+CH_K[i][0];ff=f+CH_K[i][1];if(rr>=0&&rr<8&&ff>=0&&ff<8&&b[rr*8+ff]===6*by)return true}
+ for(let k=0;k<4;k++){let d=CH_B[k],rr=r+d[0],ff=f+d[1];while(rr>=0&&rr<8&&ff>=0&&ff<8){const p=b[rr*8+ff];if(p){if(p===3*by||p===5*by)return true;break}rr+=d[0];ff+=d[1]}
+  d=CH_R[k];rr=r+d[0];ff=f+d[1];while(rr>=0&&rr<8&&ff>=0&&ff<8){const p=b[rr*8+ff];if(p){if(p===4*by||p===5*by)return true;break}rr+=d[0];ff+=d[1]}}
+ return false}
+const chKingAtt=(b,color)=>{const k=b.indexOf(6*color);return k>=0&&chAtt(b,k,-color)};
+const mk=(f,t,p=0,fl=0)=>f|t<<6|p<<12|fl<<16;
+function chGen(st,caps){const b=st.b,t=st.t,out=[];
+ for(let s=0;s<64;s++){const p=b[s];if(!p||(p>0)!==(t>0))continue;const a=p*t,r=s>>3,f=s&7;
+  if(a===1){const nr=r-t,last=nr===0||nr===7;
+   if(nr>=0&&nr<8){
+    if(!b[nr*8+f]&&(!caps||last)){if(last)for(let q=5;q>=2;q--)out.push(mk(s,nr*8+f,q));else{out.push(mk(s,nr*8+f));if(r===(t>0?6:1)&&!b[(r-2*t)*8+f])out.push(mk(s,(r-2*t)*8+f,0,4))}}
+    for(const df of[-1,1]){const nf=f+df;if(nf<0||nf>7)continue;const to=nr*8+nf,x=b[to];
+     if(x&&(x>0)!==(t>0)){if(last)for(let q=5;q>=2;q--)out.push(mk(s,to,q));else out.push(mk(s,to))}
+     else if(!x&&to===st.ep)out.push(mk(s,to,0,2))}}}
+  else if(a===2||a===6){const L=a===2?CH_N:CH_K;for(let i=0;i<8;i++){const rr=r+L[i][0],ff=f+L[i][1];if(rr<0||rr>7||ff<0||ff>7)continue;const x=b[rr*8+ff];if(x&&(x>0)===(t>0))continue;if(caps&&!x)continue;out.push(mk(s,rr*8+ff))}
+   if(a===6&&!caps){const home=t>0?60:4;if(s===home&&!chAtt(b,s,-t)){const kb=t>0?1:4,qb=t>0?2:8;
+    if((st.c&kb)&&!b[s+1]&&!b[s+2]&&b[s+3]===4*t&&!chAtt(b,s+1,-t)&&!chAtt(b,s+2,-t))out.push(mk(s,s+2,0,1));
+    if((st.c&qb)&&!b[s-1]&&!b[s-2]&&!b[s-3]&&b[s-4]===4*t&&!chAtt(b,s-1,-t)&&!chAtt(b,s-2,-t))out.push(mk(s,s-2,0,1))}}}
+  else{const D=a===3?CH_B:a===4?CH_R:CH_B.concat(CH_R);for(let k=0;k<D.length;k++){let rr=r+D[k][0],ff=f+D[k][1];while(rr>=0&&rr<8&&ff>=0&&ff<8){const x=b[rr*8+ff];if(x){if((x>0)!==(t>0))out.push(mk(s,rr*8+ff));break}if(!caps)out.push(mk(s,rr*8+ff));rr+=D[k][0];ff+=D[k][1]}}}}
+ return out}
+function chMake(st,m){const from=m&63,to=(m>>6)&63,promo=(m>>12)&15,fl=m>>16,b=st.b.slice(),p=b[from],t=st.t,a=Math.abs(p);let c=st.c,ep=-1,hm=st.hm+1;
+ if(b[to]||a===1)hm=0;b[to]=p;b[from]=0;if(promo)b[to]=promo*t;if(fl&2)b[to+(t>0?8:-8)]=0;if(fl&4)ep=(from+to)>>1;
+ if(fl&1){if(to===62){b[61]=b[63];b[63]=0}else if(to===58){b[59]=b[56];b[56]=0}else if(to===6){b[5]=b[7];b[7]=0}else if(to===2){b[3]=b[0];b[0]=0}}
+ if(a===6)c&=t>0?~3:~12;
+ if(from===63||to===63)c&=~1;if(from===56||to===56)c&=~2;if(from===7||to===7)c&=~4;if(from===0||to===0)c&=~8;
+ return{b,t:-t,c,ep,hm,fm:st.fm+(t<0?1:0)}}
+function chLegal(st){const out=[];for(const m of chGen(st)){if(!chKingAtt(chMake(st,m).b,st.t))out.push(m)}return out}
+const chKey=st=>st.b.join("")+st.t+st.c+st.ep;
+function chStatus(st,keys){const ms=chLegal(st),chk=chKingAtt(st.b,st.t);if(!ms.length)return chk?"mate":"stale";
+ if(st.hm>=100)return"fifty";let n=0,mi=0;for(const p of st.b){const a=Math.abs(p);if(a===1||a===4||a===5)return keys&&keys[chKey(st)]>=3?"rep":"";if(a===2||a===3)mi++;if(a)n++}
+ if(mi<=1&&n<=3)return"insuff";return keys&&keys[chKey(st)]>=3?"rep":""}
+// evaluation
+const CH_PST=[0,
+ [0,0,0,0,0,0,0,0,50,50,50,50,50,50,50,50,10,10,20,30,30,20,10,10,5,5,10,25,25,10,5,5,0,0,0,20,20,0,0,0,5,-5,-10,0,0,-10,-5,5,5,10,10,-20,-20,10,10,5,0,0,0,0,0,0,0,0],
+ [-50,-40,-30,-30,-30,-30,-40,-50,-40,-20,0,0,0,0,-20,-40,-30,0,10,15,15,10,0,-30,-30,5,15,20,20,15,5,-30,-30,0,15,20,20,15,0,-30,-30,5,10,15,15,10,5,-30,-40,-20,0,5,5,0,-20,-40,-50,-40,-30,-30,-30,-30,-40,-50],
+ [-20,-10,-10,-10,-10,-10,-10,-20,-10,0,0,0,0,0,0,-10,-10,0,5,10,10,5,0,-10,-10,5,5,10,10,5,5,-10,-10,0,10,10,10,10,0,-10,-10,10,10,10,10,10,10,-10,-10,5,0,0,0,0,5,-10,-20,-10,-10,-10,-10,-10,-10,-20],
+ [0,0,0,0,0,0,0,0,5,10,10,10,10,10,10,5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,-5,0,0,0,0,0,0,-5,0,0,0,5,5,0,0,0],
+ new Array(64).fill(0),
+ [-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20]];
+const chCD=k=>Math.max(3-(k>>3),(k>>3)-4)+Math.max(3-(k&7),(k&7)-4);
+function chEval(st){const b=st.b;let sc=0,wp=0,bp=0;for(let s=0;s<64;s++){const p=b[s];if(!p)continue;const a=Math.abs(p);
+  if(p>0){sc+=CH_V[a]+CH_PST[a][s];if(a>1&&a<6)wp+=CH_V[a]}else{sc-=CH_V[a]+CH_PST[a][s^56];if(a>1&&a<6)bp+=CH_V[a]}}
+ if(bp===0&&sc>300||wp===0&&sc<-300){const w=sc>0?1:-1,lk=b.indexOf(-6*w),wk=b.indexOf(6*w);if(lk>=0&&wk>=0)sc+=w*(chCD(lk)*10+(14-Math.abs((lk>>3)-(wk>>3))-Math.abs((lk&7)-(wk&7)))*4)}
+ return sc*st.t}
+let chNodes=0,chStop=false,chDead=0,chQS=false;
+function chOrd(st,ms){return ms.map(m=>{const to=(m>>6)&63,v=Math.abs(st.b[to]),pr=(m>>12)&15;return[m,(v?10000+10*CH_V[v]-CH_V[Math.abs(st.b[m&63])]/10:0)+(pr?9000:0)+((m>>16)&2?10000:0)]}).sort((x,y)=>y[1]-x[1]).map(x=>x[0])}
+function chQ(st,alpha,beta,d){const e=chEval(st);if(d>=4)return e;if(e>=beta)return e;if(e>alpha)alpha=e;
+ for(const m of chOrd(st,chGen(st,true))){const n=chMake(st,m);if(chKingAtt(n.b,st.t))continue;const sc=-chQ(n,-beta,-alpha,d+1);if(sc>=beta)return sc;if(sc>alpha)alpha=sc}return alpha}
+function chSearch(st,d,alpha,beta,ply){if((++chNodes&1023)===0&&Date.now()>chDead)chStop=true;if(chStop)return 0;
+ if(d<=0)return chQS?chQ(st,alpha,beta,0):chEval(st);
+ let any=false;for(const m of chOrd(st,chGen(st))){const n=chMake(st,m);if(chKingAtt(n.b,st.t))continue;any=true;const sc=-chSearch(n,d-1,-beta,-alpha,ply+1);if(chStop)return 0;if(sc>=beta)return sc;if(sc>alpha)alpha=sc}
+ if(!any)return chKingAtt(st.b,st.t)?-30000+ply:0;return alpha}
+const chRnd=a=>a[Math.floor(Math.random()*a.length)];
+function chPick(st,lv){const ms=chLegal(st);if(!ms.length)return 0;if(!lv.d)return chRnd(ms);
+ chDead=Date.now()+(lv.ms||1e9);chStop=false;chNodes=0;chQS=!!lv.q;
+ if(lv.noise){const sc=ms.map(m=>[m,-chSearch(chMake(st,m),lv.d-1,-1e6,1e6,1)]),best=Math.max(...sc.map(x=>x[1]));return chRnd(sc.filter(x=>x[1]>=best-lv.noise))[0]}
+ let bestM=ms[0],ord=chOrd(st,ms);
+ for(let d=1;d<=lv.d;d++){let alpha=-1e6,cur=0;for(const m of ord){const sc=-chSearch(chMake(st,m),d-1,-1e6,-alpha,1);if(chStop)break;if(!cur||sc>alpha){alpha=sc;cur=m}}
+  if(chStop)break;bestM=cur;ord=[cur,...ord.filter(x=>x!==cur)];if(alpha>29000)break}
+ return bestM}
+// lessons support
+const chSetup=task=>{const b=new Int8Array(64);for(const tk of task.s.split(" ")){const ch=tk[0],t="pnbrqk".indexOf(ch.toLowerCase())+1;b[sqI(tk.slice(1))]=ch===ch.toLowerCase()?-t:t}
+ let c=0;if(b[60]===6&&b[63]===4)c|=1;if(b[60]===6&&b[56]===4)c|=2;return{b,t:1,c,ep:task.ep?sqI(task.ep):-1,hm:0,fm:1}};
+function chGoal(task,st,m,a){const to=(m>>6)&63,S=task.to?task.to.split(" ").map(sqI):[];
+ switch(task.g){case"reach":return S.includes(to);case"capture":return S.includes(to)&&(st.b[to]!==0||!!((m>>16)&2));
+  case"captureAll":return!a.b.some(p=>p<0&&p!==-6);case"check":return chKingAtt(a.b,-1);
+  case"mate":return chKingAtt(a.b,-1)&&chLegal({...a,t:-1}).length===0;case"castle":return!!((m>>16)&1);case"promote":return!!((m>>12)&15);case"ep":return!!((m>>16)&2)}return false}
+function chSolve(task,st0,lim){st0=st0||chSetup(task);lim=lim||task.n||1;
+ const dfs=(st,left)=>{for(const m of chLegal(st)){const a=chMake(st,m);if(chGoal(task,st,m,a))return[m];if(left>1){const r=dfs({...a,t:1,ep:-1},left-1);if(r)return[m,...r]}}return null};
+ return dfs(st0,lim)}
+if(typeof module!=="undefined")module.exports={chFen,chStart,chGen,chMake,chLegal,chKingAtt,chAtt,chPick,chEval,chStatus,chSetup,chSolve,chGoal,sqN,sqI,CH_V,chKey,chSearch};
+
+const LT=(s,g,o={})=>({s,g,...o});
+const LESSONS=[
+{t:"Доска",i:"🏁",text:"На доске 64 клетки. Столбцы называют буквами от a до h, а ряды цифрами от 1 до 8. Белые фигуры стоят внизу. Клетка внизу слева называется a1.",demo:"Ra1",tasks:null},
+{t:"Ладья",i:"♜",text:"Ладья ходит по прямой: вперёд, назад, вправо и влево, на сколько клеток хочешь. Через другие фигуры она не прыгает. Точки показывают, куда она может пойти.",demo:"Rd4",tasks:[
+ LT("Ra1","reach",{to:"a8",x:"Поставь ладью на звёздочку."}),LT("Rd4","reach",{to:"h4",x:"Поставь ладью на звёздочку."}),LT("Rb2","reach",{to:"b7",x:"Поставь ладью на звёздочку."}),
+ LT("Ra1","reach",{to:"h8",n:2,x:"Дойди до звёздочки за два хода."}),LT("Rd4 pd7","capture",{to:"d7",x:"Побей чёрную пешку! Поставь ладью на её клетку."}),
+ LT("Ra1 Pa3","reach",{to:"h4",n:2,x:"Свою пешку ладья не перепрыгнет. Найди обход за два хода."})]},
+{t:"Слон",i:"♝",text:"Слон ходит по диагонали на сколько угодно клеток. Он всю игру остаётся на клетках одного цвета.",demo:"Bd4",tasks:[
+ LT("Bc1","reach",{to:"h6",x:"Поставь слона на звёздочку."}),LT("Bd4","reach",{to:"a7",x:"Поставь слона на звёздочку."}),LT("Bb2","reach",{to:"g7",x:"Поставь слона на звёздочку."}),
+ LT("Bc1","reach",{to:"c7",n:2,x:"Дойди до звёздочки за два хода."}),LT("Bc1 pg5","capture",{to:"g5",x:"Побей чёрную пешку!"})]},
+{t:"Ферзь",i:"♛",text:"Ферзь самая сильная фигура. Он ходит как ладья и как слон вместе: по прямым и по диагоналям.",demo:"Qd4",tasks:[
+ LT("Qd1","reach",{to:"h5",x:"Поставь ферзя на звёздочку."}),LT("Qd4","reach",{to:"d8",x:"Поставь ферзя на звёздочку."}),LT("Qa1","reach",{to:"h8",x:"Поставь ферзя на звёздочку."}),
+ LT("Qd4","reach",{to:"b7",n:2,x:"Дойди до звёздочки за два хода."}),LT("Qe4 pb7","capture",{to:"b7",x:"Побей чёрную пешку!"}),LT("Qd1 pd5 ph5","captureAll",{n:2,x:"Побей обе пешки за два хода."})]},
+{t:"Конь",i:"♞",text:"Конь ходит буквой Г: две клетки в одну сторону и одна в сторону. Он единственный умеет перепрыгивать через другие фигуры.",demo:"Nd4",tasks:[
+ LT("Nb1","reach",{to:"c3",x:"Поставь коня на звёздочку."}),LT("Nd4","reach",{to:"f5",x:"Поставь коня на звёздочку."}),LT("Ng1 Pe2 Pf2 Pg2 Ph2","reach",{to:"f3",x:"Конь перепрыгивает через свои пешки. Поставь его на звёздочку."}),
+ LT("Nb1","reach",{to:"e4",n:2,x:"Дойди до звёздочки за два хода."}),LT("Nd4 pe6","capture",{to:"e6",x:"Побей чёрную пешку!"})]},
+{t:"Король",i:"♚",text:"Король ходит на одну клетку в любую сторону. Самое главное: короля нельзя ставить под удар. Если его съедят, партия проиграна.",demo:"Kd4",tasks:[
+ LT("Ke1","reach",{to:"e3",n:2,x:"Король ходит на одну клетку. Дойди до звёздочки за два хода."}),LT("Kd4","reach",{to:"e5",x:"Поставь короля на звёздочку."}),LT("Kd4 pd5","capture",{to:"d5",x:"Король может бить. Побей пешку!"}),
+ LT("Kd1 rh2","reach",{to:"c1 e1",x:"Чёрная ладья бьёт весь второй ряд. Короля туда ставить нельзя. Выбери безопасную клетку."})]},
+{t:"Пешка",i:"♙",text:"Пешка ходит вперёд на одну клетку, а с начальной позиции может сходить на две. Бьёт она по диагонали вперёд, а прямо бить не может.",demo:"Pe2",tasks:[
+ LT("Pe2","reach",{to:"e4",x:"Сходи пешкой на две клетки вперёд."}),LT("Pg3","reach",{to:"g6",n:3,x:"Дойди до звёздочки за три хода."}),LT("Pd4 pe5","capture",{to:"e5",x:"Пешка бьёт по диагонали. Побей чёрную пешку!"}),
+ LT("Pd4 pd5 pc5 pe5","capture",{to:"c5 e5",x:"Прямо пешка бить не может. Побей пешку по диагонали."})]},
+{t:"Шах",i:"⚠️",text:"Когда фигура нападает на короля, это шах. Король обязан уйти, закрыться или побить нападающего. Поставь шах чёрному королю.",demo:"Ra1",tasks:[
+ LT("Ra1 ke8","check",{x:"Поставь шах чёрному королю."}),LT("Qd4 kg8","check",{x:"Поставь шах чёрному королю."}),LT("Bf1 ke8","check",{x:"Поставь шах слоном."}),LT("Nd5 kg8","check",{x:"Поставь шах конём."})]},
+{t:"Мат",i:"🏆",text:"Мат: король под шахом и спастись нельзя. Тот, кому поставили мат, проигрывает. Найди ход, который ставит мат. Если король не под шахом, но ходить некуда, это пат, и будет ничья.",demo:"Ra1",tasks:[
+ LT("Ra1 Kg1 kg8 pf7 pg7 ph7","mate",{x:"Поставь мат в один ход."}),LT("Ra7 Rb1 kh8","mate",{x:"Две ладьи. Поставь мат в один ход."}),LT("Qg6 Kf6 kh8","mate",{x:"Ферзь с поддержкой короля. Поставь мат."}),
+ LT("Ke1 Qh5 Bc4 Pa2 Pb2 Pc2 Pd2 Pf2 Pg2 Ph2 Pe4 ke8 qd8 bf8 nc6 nf6 pa7 pb7 pc7 pd7 pe5 pf7 pg7 ph7","mate",{x:"Знаменитый детский мат. Ферзь бьёт на f7."})]},
+{t:"Рокировка",i:"🏰",text:"Рокировка: за один ход король идёт на две клетки к ладье, а ладья перепрыгивает через него. Между ними не должно быть фигур, и король не должен быть под шахом.",demo:"Ke1 Rh1",tasks:[
+ LT("Ke1 Rh1 ke8","castle",{x:"Сделай короткую рокировку: короля на две клетки вправо."}),LT("Ke1 Ra1 ke8","castle",{x:"Сделай длинную рокировку: короля на две клетки влево."})]},
+{t:"Особые ходы",i:"✨",text:"Когда пешка доходит до последнего ряда, она превращается в любую фигуру, обычно в ферзя. А ещё есть взятие на проходе: пешка может побить пешку соседа, которая прошла через клетку, где её можно было побить.",demo:"Pa7",tasks:[
+ LT("Pa7 Kc2 kh5","promote",{x:"Дойди пешкой до последнего ряда и превратись."}),LT("Pb7 ra8 Kh1 kh7","promote",{x:"Можно превратиться, побив фигуру. Попробуй."}),
+ LT("Pe5 pd5 Ke1 ke8","ep",{ep:"d6",x:"Чёрная пешка только что прошла d7-d5. Побей её на проходе: ставь свою пешку на d6."})]}];
+
+const PUZ={"mate": ["1Q6/1B6/2p3p1/p1P5/kp1P1P2/4B1Pp/PP2N2P/RN2K2R w KQ - 0 1|b7c6", "6k1/p3Q3/5r2/2NP2pp/5p2/NP2P2P/P1Q1KP1P/R6R w - - 0 1|c2h7", "8/3P2b1/3k1p1r/1PpP3p/5PpP/P3BNP1/1P2B1R1/3R1K2 w - - 0 1|d7d8", "Q1bk4/8/2Q5/2P1Pp1p/8/P7/1PPB2P1/R3R1K1 w - - 0 1|d2g5", "5Q2/7k/2ppP2P/1P1P4/p5p1/1P3p2/5P2/3K1R2 w - - 0 1|f8g7", "2Q5/4b2p/p2k4/2p4p/1P4P1/4R3/P1N1r1B1/R1QK2N1 w - - 0 1|c8c6,b4c5", "5bnr/2Q2p2/2P1k2p/P7/3P1P1P/P6R/RQ5K/3q4 w - - 0 1|c7e5", "5bnr/2Q2p2/2P1k2p/P7/3P1P1P/P6R/R6K/q7 w - - 0 1|c7e5", "5b1r/2Q2p2/2P1kn1p/P7/3P1P1P/P6R/7K/R7 w - - 0 1|c7e5", "5b1r/2Q2p2/2P1k2p/P2n4/3P1P1P/P2R4/7K/R7 w - - 0 1|c7e5", "Qr5k/6p1/8/P1pPPB1p/7P/2B3P1/2P2P2/R1Q1K1NR w KQ - 0 1|a8b8", "2k3r1/1nB3Pp/3p1pp1/1N1NPP2/P1p5/8/1PP2P1P/R2QKB1R w KQ - 0 1|d5b6", "4Q3/8/p1Pp4/kpp2p2/4p1pp/1PPP1P1P/P1N1BKP1/R1B3NR w - - 0 1|e8d8", "3k1N1r/4p3/1Ppp3p/5Qp1/P2P2P1/4P2N/2PK2PP/1RB2B1R w - - 0 1|f5d7", "5bQ1/8/5k2/2p1p1pp/P3P1P1/3P1P2/1P1BN2P/1R2K1NR w - - 0 1|d2g5", "6Q1/r3p2p/qpp2k1P/p2pN3/P1PP4/1PN1P3/3B4/2KR1BR1 w - - 0 1|g8f7", "7r/2QP1kb1/p4ppn/3Pp2p/8/5P2/PPPNBBP1/R4KNR w - e6 0 1|d7d8,d7d8", "2k2b2/2r1p1p1/6P1/1QpB4/4Pp1P/5N1P/P2P4/RNB1K2R w - - 0 1|b5e8", "r1Bk1b2/p3pppr/2Q4n/3p3p/3NP3/8/PPP2PPP/R1B1K2R w KQ - 0 1|c6d7", "5Q2/8/3Pk2P/4p3/2Pp1pP1/5P2/1P1B2B1/RN3KNR w - - 0 1|f8e7", "7k/2R5/2Q1ppP1/1p1p4/1P6/3P1P2/P6P/4K3 w - - 0 1|c6a8,c6e8", "6k1/2R5/2Q1ppP1/1p1p4/1P6/3P1P2/P6P/3K4 w - - 0 1|c6a8,c6e8", "7k/2R5/2Q1ppP1/1p1p4/1P6/3P1P2/P6P/2K5 w - - 0 1|c6a8,c6e8", "7k/2R5/5pP1/1Q1pp3/1P6/3P1P2/P6P/2K5 w - - 0 1|b5e8,b5b8", "6k1/2R5/5pP1/1Q1pp3/1P3P2/3P4/P6P/2K5 w - - 0 1|b5e8,b5b8", "6k1/2R5/5pP1/1Q1p4/1P2pP2/3P4/P1K4P/8 w - - 0 1|b5e8,b5b8", "5k2/2R5/5pP1/Q2p4/1P2pP2/3P4/P1K4P/8 w - - 0 1|a5a8", "5k2/3R4/5pP1/Q2p4/1P3P2/3Pp3/P1K4P/8 w - - 0 1|a5d8,a5a8", "5k2/3R4/6P1/Q2p1p2/1P3P2/3Pp3/PK5P/8 w - - 0 1|a5d8,a5a8", "3Q4/7p/B7/5p2/p3k3/N3P1PP/PP4P1/R1B1K1R1 w - - 0 1|d8d4", "2b1k3/2R5/2n3p1/3Q3p/4N1pq/r3P3/RBP3PP/1K6 w - - 0 1|d5g8", "8/2p5/rk2rp2/p6p/P2P4/6BN/1P1N1PPP/R1Q2K1R w - - 0 1|c1c7", "4k3/2Q3B1/P2P4/3P2Pp/8/1p2p2N/P3P1P1/R2K1B1R w - - 0 1|c7e7", "8/p3pp2/2n1k3/1Q6/p2P2P1/1Pp2N2/4PKP1/R4B2 w - - 0 1|b5c6", "5Q2/8/k1p3P1/2P5/N3P2p/4P3/P6P/1RB1K2R w K - 0 1|f8a8", "8/4N2k/1p3B1p/pN5P/P1BP4/2P2PP1/1P3K2/RR6 w - - 0 1|c4g8,c4d3", "5k2/1R6/2p5/P3p2p/6Q1/2PB2PN/1B3P1P/5RK1 w - - 0 1|g4c8", "rn1qk3/p1pbnrp1/8/Pp2Np1Q/4P3/2NPB2P/1PP2PP1/R3KB1R w KQq - 0 1|h5f7", "N1bk4/3p4/1p3R2/pn1BpN2/P5p1/1P4P1/2PPPP2/R1BQK3 w - - 0 1|f6f8", "1n3k2/r2p4/p2p2Q1/1p1B4/1P1P2pp/P2P2P1/1R2P2P/1NBK3R w - - 0 1|g6f7", "4Q3/1p5k/n1p1p1p1/3p4/PP1N1p1p/4P3/1BQP1PPP/RN3RK1 w - - 0 1|c2g6", "r5n1/p1p5/b6p/1p1PN1p1/3P3k/b1PB4/P2N1P1P/2RQK2R w K - 0 1|d1g4", "6k1/4P2r/4P2P/1Pp3p1/p7/P4Pp1/4b3/R1K5 w - - 0 1|e7e8,e7e8", "4Q3/8/Bp2N1p1/P2k4/3P4/B1P1P3/7P/R3K2R w - - 0 1|e6c7,e6f4", "4k1n1/Q5p1/3pP3/p4p2/2p5/P1PP1NK1/P2N3P/1RB2B1R w - - 0 1|b1b8"], "win": ["1rb2k2/ppp1br2/n7/Pq1P1ppp/3Pp3/2Q1B3/1PK2PPP/RN3BNR w - - 0 1|f1b5", "1rb2k2/ppQ1b3/5r2/PB1P1p2/1n1Pp1pp/4B3/1P3PPP/RN1K2NR w - - 0 1|c7b8", "1Qb3k1/pp2b3/5r2/PB1P1p2/1n1Pp1pp/4B3/1P3PPP/RN1K2NR w - - 0 1|b8c8", "8/pQ2b2k/n4r2/PB1P1p2/3Pp1pp/4B3/1P3PPP/RN1K2NR w - - 0 1|b7e7", "7k/p3Q3/n4r2/PB1P1p2/3Pp1pp/4B3/1P3PPP/RN1K2NR w - - 0 1|e7f6", "rnb1kbnr/2p2pp1/7p/p1PQq3/1p6/4P1P1/PP1PN2P/RNB1KB1R w KQkq - 0 1|d5a8,d5e5", "rnb2bnr/2p2pp1/7p/pkP5/1p1Q4/4P1P1/PP1PN1BP/RNB1K2R w KQ - 0 1|g2a8", "Bn3bnr/1bp2pp1/7p/pkP5/1p1Q4/4P1P1/PP1PN2P/RNB1K2R w KQ - 0 1|a8b7", "1n3bnr/1Bp2p2/6pp/pkP5/1p1Q4/4P1P1/PP1PN2P/RNB1K2R w KQ - 0 1|d4h8", "1n3bQ1/1B6/2p3pp/pkP2p2/1p6/4P1P1/PP1PN2P/RNB1K2R w KQ - 0 1|g8f8", "r4bn1/p1p1p1pr/b2p1pkp/1p6/5P2/PP2PKPq/2PQ3P/1RB2B1R w - - 0 1|f1h3", "b3rb2/p1p1pkpr/5P2/3n3p/1P3P2/P1P3PB/7P/R1qR1K2 w - - 0 1|a1c1,d1c1", "3r1b2/pbp1pkPr/8/7p/1P3n2/P1P3P1/6BP/R1R2K2 w - - 0 1|g3f4,g2b7", "5r2/pbp1pk1r/8/7p/1P3n2/P1P3P1/6BP/R1R2K2 w - - 0 1|g3f4,g2b7", "rnb1kbnr/pp3ppp/2p1p3/3pq3/8/5N2/PPPPPPPP/1RBQKB1R w Kkq - 0 1|f3e5", "2r4r/2k1bP1p/1p6/pbp1PpP1/P6N/1P3P2/2PP4/1RBQKB1R w K - 0 1|a4b5,f1b5", "1kr5/7p/1p1b4/pPp1P1PB/2B2p1N/1P3P2/2PP4/1RBQK2R w K - 0 1|e5d6", "rn1qkbnr/ppp1pp1p/7p/3p4/8/N2P2Pb/PPP1PP1P/R2QK1NR w KQkq - 0 1|g1h3", "rn1qkbnr/pp2pp1p/2p4p/3p4/4P3/N2P2Pb/PPP2P1P/R2QK1NR w KQkq - 0 1|g1h3", "rn1qk1nr/pp2pp1p/2p5/3p2p1/1P2P3/N2P2P1/P1P2P1P/b2QK2R w Kkq - 0 1|d1a1", "rn1qk1nr/pp2pp1p/8/1p1p2p1/1P2P3/3P2P1/P1P2P1P/b2QK2R w Kkq - 0 1|d1a1", "rn1qk2r/pp2pp1p/7n/1p1p2p1/1P2P3/3P2P1/P1P2P1P/b2Q1K1R w kq - 0 1|d1a1", "rn1qk2r/pp2pp1p/8/1p1P2p1/1P4n1/3P2P1/P1P2P1P/b2Q1K1R w kq - 0 1|d1g4,d1a1", "rn2k2r/pp2pp1p/8/qp1P2p1/1P4Q1/3P2P1/P1P2P1P/b4K1R w kq - 0 1|b4a5", "1r2k2r/p2npp1p/1p6/P2P4/1p6/3P1PP1/P1P4P/b1Q2K1R w k - 0 1|c1a1", "1r1k3r/p3pp1p/1P3n2/3Pb3/1p1P4/2P2PP1/P6P/2Q2K1R w - - 0 1|d4e5", "Q6r/2k1pp1p/5n2/3PP3/1r6/2p2PP1/P6P/2Q2K1R w - - 0 1|a8h8", "7Q/2k1pp1p/5n2/3PP3/2r5/2Q2PP1/P6P/5K1R w - - 0 1|c3c4", "8/2k1pp1p/Q7/3PP3/8/1r3PP1/P6P/5K1R w - - 0 1|a2b3", "r2q2nr/2p1kpb1/1pb3p1/p2Pp2p/7P/P1Q5/1PNPPPP1/R1B1KBNR w KQ - 0 1|d5c6,c3c6", "2r3nr/5p2/2k3p1/p3b2p/P2Pp2P/7Q/RP2PPP1/2B1KBNR w K - 0 1|d4e5,h3c8", "5k1r/8/2Q2Bpn/p3P2p/P3p2P/8/RP2PPP1/4KBNR w K - 0 1|f6h8", "1r2k1n1/6r1/1p5p/4pbP1/Pb2pp2/1pPqP3/1P3KPP/R1B4R w - - 0 1|c3b4", "1r2k1n1/6r1/1p5p/3qpbP1/Pb2pP2/1pP5/1P3KPP/R1B4R w - - 0 1|c3b4", "1r2k2q/4P3/1p2b2P/1P6/3pp2B/rp4K1/1P4PP/1R6 w - - 0 1|b2a3", "r2qkb1r/ppp1p2p/5ppn/2Np4/2P5/1P2P2b/P1QP1PPP/RNB1KB1R w KQkq - 0 1|g2h3", "5bnr/p3pk1p/2q2p2/2NP2p1/3P4/NP2P2P/P1Q2P1P/R1B1K2R w KQ - 0 1|d5c6", "8/p1Q1b1k1/5n1r/2NPB1pp/5p2/NP2P2P/P1Q1KP1P/R6R w - - 0 1|c7e7", "1nb1k1nr/2qp1p1p/3p2p1/pp6/2PPpbP1/N3P3/PP3P1P/R1B1KB1R w KQk - 0 1|e3f4", "2b1k1nr/2qp1p1p/3P4/p5p1/5PP1/8/PP1pKP1P/R1B2B1R w k - 0 1|d6c7", "2b1k1nr/2Pp1p1p/8/p5p1/5PP1/8/PP2KP1P/R1q2B1R w k - 0 1|a1c1", "2b1k1nr/3p1p1p/8/p5p1/5PP1/8/PP2KP1P/2R2B1R w k - 0 1|c1c8", "rnbqk3/pp1pnp1r/3bp3/1P4pp/4N3/7P/P1PKP1P1/R4BbR w q - 0 1|e4d6,h1g1", "rnbq1k2/pp1pnp1r/3Np3/1P4pp/8/7P/P1PKP1P1/R4BbR w - - 0 1|h1g1", "rn1qkb1r/1p2pppp/3p1n2/p1p5/2b1P2P/N2B4/PPPP1PPR/R1BQK1N1 w Qkq - 0 1|a3c4,d3c4"]};
+// ===== CHESS UI =====
+Object.assign(HERO,{
+ uni:{name:"Единорожка Радужка",svg:art(`<circle cx="22" cy="66" r="17" fill="#ff8787"/><circle cx="18" cy="88" r="15" fill="#ffd43b"/><circle cx="28" cy="104" r="13" fill="#69db7c"/><circle cx="96" cy="70" r="14" fill="#74c0fc"/><path d="M26 44 34 12 50 34zM94 44 86 12 70 34z" fill="#fff"/><path d="M60 4 69 36 51 36z" fill="#ffd43b"/><path d="M54 22h12M56 14h8" stroke="#f59f00" stroke-width="2.5"/><ellipse cx="60" cy="72" rx="38" ry="34" fill="#fff"/><circle cx="43" cy="68" r="7" fill="#1d2b45"/><circle cx="77" cy="68" r="7" fill="#1d2b45"/><circle cx="45" cy="66" r="2.5" fill="#fff"/><circle cx="79" cy="66" r="2.5" fill="#fff"/><circle cx="34" cy="82" r="6" fill="#ffc9de"/><circle cx="86" cy="82" r="6" fill="#ffc9de"/><path d="M52 88q8 8 16 0" stroke="#1d2b45" stroke-width="3" fill="none" stroke-linecap="round"/>`)},
+ bip:{name:"Робот Бип",svg:art(`<path d="M60 22V8" stroke="#5b6b87" stroke-width="5"/><circle cx="60" cy="8" r="7" fill="#ff6b6b"/><circle cx="14" cy="62" r="10" fill="#e8590c"/><circle cx="106" cy="62" r="10" fill="#e8590c"/><rect x="20" y="22" width="80" height="76" rx="18" fill="#ff922b"/><rect x="30" y="36" width="60" height="38" rx="12" fill="#212529"/><circle cx="47" cy="54" r="8" fill="#3bc9db"/><circle cx="73" cy="54" r="8" fill="#3bc9db"/><rect x="40" y="82" width="40" height="8" rx="4" fill="#fff4e6"/><path d="M50 82v8M60 82v8M70 82v8" stroke="#e8590c" stroke-width="2"/>`)},
+ dra:{name:"Дракон Огонёк",svg:art(`<path d="M30 40 22 10 46 30zM90 40 98 10 74 30z" fill="#e67700"/><path d="M52 24 60 8 68 24z" fill="#2f9e44"/><circle cx="60" cy="68" r="42" fill="#51cf66"/><ellipse cx="60" cy="86" rx="26" ry="18" fill="#b2f2bb"/><circle cx="52" cy="86" r="3.5" fill="#2b8a3e"/><circle cx="68" cy="86" r="3.5" fill="#2b8a3e"/><circle cx="42" cy="58" r="8" fill="#fff"/><circle cx="78" cy="58" r="8" fill="#fff"/><ellipse cx="42" cy="58" rx="3" ry="6" fill="#1d2b45"/><ellipse cx="78" cy="58" rx="3" ry="6" fill="#1d2b45"/><path d="M50 98q10 6 20 0" stroke="#1d2b45" stroke-width="3" fill="none" stroke-linecap="round"/>`)},
+ ghost:{name:"Привидение Бу",svg:art(`<path d="M22 104V54q0-36 38-36t38 36v50l-12-10-13 10-13-10-13 10-13-10z" fill="#f1f3f5" stroke="#ced4da" stroke-width="3"/><circle cx="46" cy="56" r="8" fill="#1d2b45"/><circle cx="74" cy="56" r="8" fill="#1d2b45"/><circle cx="48" cy="54" r="2.5" fill="#fff"/><circle cx="76" cy="54" r="2.5" fill="#fff"/><ellipse cx="60" cy="78" rx="8" ry="10" fill="#1d2b45"/><circle cx="34" cy="70" r="6" fill="#ffc9de"/><circle cx="86" cy="70" r="6" fill="#ffc9de"/>`)}});
+const OPP={
+ uni:{h:"uni",lv:{d:0},tag:"Уровень 1 · только учится",hue:300,hi:"Привет! Я только учусь, хожу как получится. Давай играть!",win:"Ура, я выиграла! Но ты тоже молодец!",lose:"Ты победил! Ты настоящий шахматист!"},
+ bip:{h:"bip",lv:{d:1,noise:120},tag:"Уровень 2 · новичок",hue:30,hi:"Бип-боп! Я робот Бип. Начинаем партию!",win:"Бип! Победа за мной.",lose:"Ошибка системы! Ты выиграл!"},
+ a6:{h:"a6",lv:{d:2,noise:80},tag:"Уровень 3 · любитель",hue:42,hi:"Мяу! Я Котик Пиксель. Побегаем по доске?",win:"Мяу-ура! Я выиграл!",lose:"Мяу... Ты меня обыграл!"},
+ dra:{h:"dra",lv:{d:2,q:1},tag:"Уровень 4 · игрок",hue:125,hi:"Р-р-р! Я Дракон Огонёк. Берегись моих фигур!",win:"Огонь! Я победил!",lose:"Ты потушил моё пламя! Молодец!"},
+ ghost:{h:"ghost",lv:{d:3,noise:40,q:1},tag:"Уровень 5 · сильный",hue:220,hi:"У-у-у! Я Привидение Бу. Сыграем?",win:"Бу-у! Я победило!",lose:"Ты прогнал меня! Здорово!"},
+ a10:{h:"a10",lv:{d:4,ms:1500,q:1},tag:"Уровень 6 · очень сильный",hue:262,hi:"Угу! Я Сова Умка. Думаю я долго и глубоко.",win:"Угу! Партия за мной.",lose:"Угу! Ты играл мудро. Поздравляю!"},
+ adult:{h:"adult",lv:{d:6,ms:3000,q:1},tag:"Уровень 7 · мастер",hue:15,hi:"Я Лис Мудрец. Покажи, на что ты способен.",win:"Хорошая партия. В следующий раз повезёт.",lose:"Блестяще! Ты меня переиграл!"}};
+let chessSide=1;try{if(db["chess.side"]===-1)chessSide=-1}catch(e){}
+const GLY=[0,"♟","♞","♝","♜","♛","♚"];
+function boardHTML(c){const st=c.st,tg=new Set();
+ if(c.sel>=0)for(const m of c.moves)if((m&63)===c.sel)tg.add((m>>6)&63);
+ if(c.demo)c.demo.forEach(x=>tg.add(x));
+ const chk=chKingAtt(st.b,st.t)?st.b.indexOf(6*st.t):-1;let h='<div class="cbw" id="cbw"><div class="cb">';
+ for(let k=0;k<64;k++){const s=c.flip?63-k:k,r=s>>3,f=s&7,p=st.b[s],cl=["sq",(r+f)%2?"d":"l"];
+  if(s===c.sel)cl.push("sel");if(c.last&&(s===c.last[0]||s===c.last[1]))cl.push("lst");if(s===chk)cl.push("chk");if(c.hint&&(s===c.hint[0]||s===c.hint[1]))cl.push("hnt");if(c.stars&&c.stars.has(s))cl.push("star");if(tg.has(s))cl.push(p?"cap":"dot");
+  h+=`<div class="${cl.join(" ")}" data-s="${s}">${p?`<b class="p ${p>0?"pw":"pb"}">${GLY[Math.abs(p)]}\uFE0E</b>`:""}${(k&7)===0?`<i class="rk">${8-r}</i>`:""}${k>>3===7?`<i class="fl">${"abcdefgh"[f]}</i>`:""}</div>`}
+ return h+"</div></div>"}
+function paint(c){const w=app.querySelector("#cbw");if(!w)return;w.outerHTML=boardHTML(c);app.querySelector("#cbw").onclick=e=>{const q=e.target.closest(".sq");if(q&&!c.locked)c.tap(+q.dataset.s)}}
+function makeCtx(o){const c={st:o.st,sel:-1,flip:!!o.flip,side:o.side||1,locked:false,last:null,hint:null,stars:o.stars||null,demo:null,onMove:o.onMove,moves:[]};
+ c.refresh=()=>{c.moves=chLegal(c.st)};c.refresh();
+ c.tap=s=>{const p=c.st.b[s];
+  if(c.sel>=0){const ms=c.moves.filter(m=>(m&63)===c.sel&&((m>>6)&63)===s);if(ms.length){c.sel=-1;c.hint=null;c.onMove(ms.find(x=>((x>>12)&15)===5)||ms[0]);return}}
+  c.sel=(s!==c.sel&&p&&(p>0)===(c.st.t>0)&&c.st.t===c.side&&c.moves.some(m=>(m&63)===s))?s:-1;paint(c)};
+ return c}
+function confetti(){for(let i=0;i<24;i++){const e=document.createElement("span");e.className="confetti";e.textContent=pick(["⭐","🎉","🎈","✨"]);e.style.left=R(0,95)+"%";e.style.animationDelay=Math.random()+"s";document.body.append(e);setTimeout(()=>e.remove(),3500)}}
+const dotsHTML=(n,j)=>`<div class="dots">${Array.from({length:n},(_,k)=>`<i class="${k<j?"g":k===j?"y":""}"></i>`).join("")}</div>`;
+const cBar=(l,mid)=>`<div class="bar"><button id="back">${l}</button>${mid}${soundBtn()}</div>`;
+
+function chessMenu(){tint(150);section="chess";
+ const lp=i=>{const L=LESSONS[i],n=L.tasks?L.tasks.length:5;return Math.round(Math.min(n,db["chess.l"+i]||0)/n*100)};
+ const card=(attr,pic,bg,name,sm,w)=>`<button class="card" ${attr}><span class="pic hpic" style="background:${bg}">${pic}</span><span class="name"><b class="age${w?" w":""}">${name}</b><small>${sm}</small></span></button>`;
+ draw(cBar("← Назад","<h2>Шахматы</h2>")+`<div class="hero">${HERO.uni.svg}<div class="say">Учись играть, решай задачи или играй с героями!</div></div>
+ <h2 class="sec">Учимся играть</h2><div class="cards ages">${LESSONS.map((L,i)=>card(`data-l="${i}"`,`<span style="font-size:32px">${L.i}</span>`,`hsl(${i*37} 80% 80%)`,`${i+1}. ${L.t}`,lp(i)+"%",1)).join("")}</div>
+ <h2 class="sec">Задачи</h2><div class="cards ages">${card('data-p="mate"',"<span style=\"font-size:32px\">🎯</span>","hsl(10 85% 82%)","Мат в 1 ход",Math.min(100,(db["chess.puz.mate"]||0)*5)+"%")}${card('data-p="win"',"<span style=\"font-size:32px\">🎁</span>","hsl(150 70% 78%)","Выиграй фигуру",Math.min(100,(db["chess.puz.win"]||0)*5)+"%")}</div>
+ <h2 class="sec">Играть с героем</h2><p style="margin:0 0 12px"><button id="side">Я играю: ${chessSide===1?"⚪ белыми":"⚫ чёрными"}</button></p>
+ <div class="cards ages">${Object.entries(OPP).map(([id,C])=>card(`data-o="${id}"`,HERO[C.h].svg,`hsl(${C.hue} 85% 80%)`,HERO[C.h].name,C.tag+((db["chess.win."+id])?` · 🏆${db["chess.win."+id]}`:""),1)).join("")}</div>`);
+ on("[data-l]",b=>{history.pushState({d:2},"");lessonIntro(+b.dataset.l)});
+ on("[data-p]",b=>{history.pushState({d:2},"");chessPuzzles(b.dataset.p)});
+ on("[data-o]",b=>{history.pushState({d:2},"");chessPlay(b.dataset.o)});
+ on("#side",b=>{chessSide=-chessSide;db["chess.side"]=chessSide;save();b.textContent="Я играю: "+(chessSide===1?"⚪ белыми":"⚫ чёрными")});
+ on("#back",goBack);bindSound()}
+
+function lessonTasks(i){const L=LESSONS[i];if(L.tasks)return L.tasks;return mix([...Array(64).keys()]).slice(0,5).map(s=>({tap:sqN(s),x:`Нажми на клетку ${sqN(s)}.`}))}
+function lessonIntro(i){const L=LESSONS[i],st=chSetup({s:L.demo}),c=makeCtx({st,side:1,onMove(){}}),from=sqI(L.demo.split(" ")[0].slice(1));
+ draw(cBar("← Уроки",`<b>Урок ${i+1}. ${L.t}</b>`)+`<div class="hero">${HERO.uni.svg}<div class="say">${L.text}</div></div><div id="cbw"></div><p style="text-align:center;margin-top:16px"><button id="go" style="font-size:22px">Начнём ▶</button></p>`);
+ c.demo=new Set(c.moves.filter(m=>(m&63)===from).map(m=>(m>>6)&63));c.locked=true;paint(c);speak(L.text);
+ on("#back",goBack);bindSound();on("#go",()=>lessonTask(i,0,lessonTasks(i)))}
+function lessonTask(i,j,tasks){const L=LESSONS[i];if(j>=tasks.length)return lessonDone(i,tasks.length);
+ const T0=tasks[j];let left=T0.n||1;db["chess.l"+i]=Math.max(db["chess.l"+i]||0,j);save();
+ const st=T0.tap?{b:new Int8Array(64),t:1,c:0,ep:-1,hm:0,fm:1}:chSetup(T0),stars=T0.to?new Set(T0.to.split(" ").map(sqI)):null;
+ draw(cBar("← Уроки",`<b>${L.t}</b>`)+dotsHTML(tasks.length,j)+`<div class="hero">${HERO.uni.svg}<div class="say" id="say">${T0.x}</div><button id="rep">🔁</button></div><div id="cbw"></div><div class="cbtn"><button id="hint">💡 Подсказка</button><button id="redo">↺ Заново</button></div>`);
+ const say=t=>{app.querySelector("#say").textContent=t},win=()=>{c.locked=true;beep(true);say(pick(["Верно!","Молодец!","Отлично!"]));paint(c);timer=setTimeout(()=>lessonTask(i,j+1,tasks),1000)},lose=t=>{c.locked=true;beep(false);say(t);timer=setTimeout(()=>lessonTask(i,j,tasks),1300)};
+ const c=makeCtx({st,side:1,stars,onMove(m){const a=chMake(c.st,m);c.last=[m&63,(m>>6)&63];
+  if(chGoal(T0,c.st,m,a)){c.st=a;return win()}
+  c.st={...a,t:1,ep:-1};c.refresh();
+  if(--left>0){say(`Ходов осталось: ${left}`);paint(c)}else{paint(c);lose("Не получилось. Попробуем ещё раз!")}}});
+ if(T0.tap){c.tap=s=>{if(sqN(s)===T0.tap){c.stars=new Set([s]);win()}else{beep(false);say(`Это клетка ${sqN(s)}. Ищи ${T0.tap}.`)}}}
+ paint(c);speak(T0.x);
+ on("#hint",()=>{if(c.locked)return;if(T0.tap)c.hint=[sqI(T0.tap),sqI(T0.tap)];else{const sol=chSolve(T0,c.st,left);if(sol)c.hint=[sol[0]&63,(sol[0]>>6)&63]}paint(c)});
+ on("#redo",()=>lessonTask(i,j,tasks));on("#rep",()=>{sound=true;speak(T0.x)});on("#back",goBack);bindSound()}
+function lessonDone(i,n){db["chess.l"+i]=n;save();const nx=i+1<LESSONS.length;
+ draw(`<div class="stage"><div class="hero happy" style="justify-content:center">${HERO.uni.svg}</div><h2>Урок пройден!</h2><div class="show">⭐⭐⭐</div><div class="opts">${nx?`<button id="nx" style="font-size:20px">Следующий урок ▶</button>`:""}<button id="back" style="font-size:20px">К урокам</button></div></div>`);
+ speak("Урок пройден! Молодец!");confetti();on("#nx",()=>lessonIntro(i+1));on("#back",goBack)}
+
+function chessPuzzles(type){const list=mix(PUZ[type]).slice(0,6).map(x=>x.split("|")),marks=[];let j=0;
+ const txt=type==="mate"?"Найди мат в один ход.":"Забери фигуру так, чтобы её нельзя было побить в ответ.";
+ function next(){if(j>=list.length)return puzDone();const[fen,mv]=list[j],sols=new Set(mv.split(",")),st=chFen(fen);let miss=false;
+  draw(cBar("← Назад",`<b>Задача ${j+1} из ${list.length}</b>`)+dotsHTML(list.length,j).replace(/class="[gy]?"/g,(m,o)=>m)+`<div class="hero">${HERO.uni.svg}<div class="say" id="say">${txt}<br><small>Ты играешь ${st.t>0?"белыми":"чёрными"}.</small></div></div><div id="cbw"></div><div class="cbtn"><button id="hint">💡 Подсказка</button><button id="skip">Пропустить ▶</button></div>`);
+  const say=t=>{app.querySelector("#say").textContent=t};
+  const c=makeCtx({st,flip:st.t<0,side:st.t,onMove(m){const u=sqN(m&63)+sqN((m>>6)&63),a=chMake(c.st,m),ok=type==="mate"?(chKingAtt(a.b,a.t)&&chLegal(a).length===0):sols.has(u);
+   if(ok){c.st=a;c.last=[m&63,(m>>6)&63];c.locked=true;paint(c);beep(true);say(pick(["Верно!","Молодец!","Отлично!"]));db["chess.puz."+type]=(db["chess.puz."+type]||0)+1;save();marks.push(miss?"y":"g");timer=setTimeout(()=>{j++;next()},1100)}
+   else{miss=true;beep(false);say("Не то. Подумай ещё!");c.sel=-1;paint(c)}}});
+  paint(c);on("#hint",()=>{if(c.locked)return;const u=[...sols][0];c.hint=[sqI(u.slice(0,2)),sqI(u.slice(2))];paint(c)});
+  on("#skip",()=>{marks.push("");j++;next()});on("#back",goBack);bindSound()}
+ function puzDone(){const g=marks.filter(x=>x==="g").length;draw(`<div class="stage"><div class="hero happy" style="justify-content:center">${HERO.uni.svg}</div><h2>${g>=5?"Блестяще!":"Хорошая работа!"}</h2><p>Решено задач: ${marks.filter(x=>x).length} из ${list.length}</p><div class="opts"><button id="again" style="font-size:20px">Ещё задачи</button><button id="back" style="font-size:20px">Назад</button></div></div>`);confetti();on("#again",()=>chessPuzzles(type));on("#back",goBack)}
+ next()}
+
+function chessPlay(id){const C=OPP[id],side=chessSide,name=HERO[C.h].name;let st=chStart(),hist=[st],keys={},last=null,over="",busy=false,hint=null;keys[chKey(st)]=1;
+ draw(cBar("← Назад",`<b>${name}</b>`)+`<div class="hero">${HERO[C.h].svg}<div class="say" id="say">${C.hi}</div></div><div id="cbw"></div><div class="cbtn"><button id="hint">💡 Подсказка</button><button id="undo">↩️ Ход назад</button><button id="res">🏳️ Сдаться</button></div><div id="rbox"></div>`);
+ const say=t=>{app.querySelector("#say").textContent=t},c=makeCtx({st,flip:side<0,side,onMove:m=>{if(!busy&&!over)apply(m,true)}});
+ const sync=()=>{c.st=st;c.refresh();c.last=last;c.hint=hint;c.sel=-1;c.locked=busy||over||st.t!==side;paint(c)};
+ function apply(m,mine){const cap=Math.abs(st.b[(m>>6)&63]);st=chMake(st,m);hist.push(st);const k=chKey(st);keys[k]=(keys[k]||0)+1;last=[m&63,(m>>6)&63];hint=null;
+  const s=chStatus(st,keys);if(s)return end(s);
+  if(chKingAtt(st.b,st.t)){beep(false);say(mine?"Шах! Король в опасности!":"Шах тебе! Спасай короля!")}else if(mine){say(cap>1?pick(["Ой, ты побил мою фигуру!","Моя фигура пропала!"]):pick(["Хороший ход!","Интересно!","Так-так…"]))}else say(cap>1?pick(["Хм, я побил твою фигуру!","Твоя фигура у меня!"]):pick(["Твой ход!","Теперь ты.","Подумай хорошенько!"]));
+  if(cap>1)beep(true);
+  if(mine){busy=true;sync();say("Думаю…");timer=setTimeout(()=>{const mv=chPick(st,C.lv);busy=false;apply(mv,false)},120)}else sync()}
+ function end(kind,resign){over=kind;const winner=resign?-side:kind==="mate"?-st.t:0;let title,sp;
+  if(winner===side){title=`🏆 Ты победил: ${name}!`;db["chess.win."+id]=(db["chess.win."+id]||0)+1;save();sp=C.lose;confetti();beep(true)}else if(winner){title="Ты проиграл. Попробуй ещё!";sp=C.win}else{title="Ничья!";sp="Ничья! Хорошая партия."}
+  say(sp);speak(title.replace("🏆 ",""));sync();app.querySelector("#rbox").innerHTML=`<div class="stage" style="margin-top:12px"><h2>${title}</h2><div class="opts"><button id="again" style="font-size:20px">Ещё раз</button><button id="heroes" style="font-size:20px">Другой герой</button></div></div>`;on("#again",()=>chessPlay(id));on("#heroes",goBack)}
+ on("#hint",()=>{if(over||busy||st.t!==side)return;const m=chPick(st,{d:3,q:1,ms:1200});hint=[m&63,(m>>6)&63];say("Попробуй сходить так.");sync()});
+ on("#undo",()=>{if(over||busy||hist.length<2)return;clearTimeout(timer);hist.pop();if(hist.length>1&&hist[hist.length-1].t!==side)hist.pop();st=hist[hist.length-1];keys={};hist.forEach(h=>{const k=chKey(h);keys[k]=(keys[k]||0)+1});last=null;hint=null;busy=false;say("Ход возвращён.");sync();if(st.t!==side){busy=true;sync();timer=setTimeout(()=>{const mv=chPick(st,C.lv);busy=false;apply(mv,false)},120)}});
+ on("#res",()=>{if(!over&&!busy)end("resign",true)});on("#back",goBack);bindSound();
+ sync();if(st.t!==side){busy=true;sync();timer=setTimeout(()=>{const mv=chPick(st,C.lv);busy=false;apply(mv,false)},300)}}
+
+
 home();
 </script>
 
