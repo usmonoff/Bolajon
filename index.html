@@ -107,6 +107,49 @@ h1{font-size:24px}h2{font-size:19px}.bar{margin-bottom:12px;gap:8px}.bar button{
 .rk,.fl{position:absolute;font:800 10px/1 var(--body);font-style:normal;color:#1d2b45;opacity:.55;z-index:0}.rk{left:3px;top:2px}.fl{right:3px;bottom:2px}
 .cbtn{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.cbtn button{padding:10px 14px;font-size:16px}
 .ages .age.w{white-space:normal;font-size:14px}
+.ow{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.ow.long{width:100%;flex-direction:row}.opts .ow.long button.long{width:auto;flex:1}
+.opts .spk{min-width:0;min-height:0;width:40px;height:40px;padding:0;font-size:18px;border-radius:50%;flex:none}
+.chip{width:100%;text-align:left;margin-bottom:12px;padding:8px 14px;font-size:16px;border-radius:16px}
+input[type=text],select,textarea{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;padding:10px 12px;width:100%;box-sizing:border-box}
+input[type=range]{width:100%}
+label.v{display:block;margin:10px 0 4px}
+.avs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.avs .av{font-size:26px;padding:6px 0}.avs .av.sel{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.card.cur{border-color:var(--sun)}.aw{cursor:default}.aw.lock{opacity:.5}.aw:hover{transform:none;border-color:var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:0}
+details{margin-top:18px}summary{cursor:pointer;font-weight:900;padding:6px 0}
+.toast{width:max-content;position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--card);color:var(--ink);border:3px solid var(--sun);border-radius:20px;padding:10px 16px;z-index:50;text-align:center;max-width:90vw;animation:drop .4s}
+@media (max-width:600px){.opts{gap:8px}.opts .ow>button:first-child{min-width:64px;padding:8px 6px}.stage{padding-inline:8px}}
+.ib{padding:8px 14px;font-size:20px;line-height:1}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.tri button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;font-size:15px}.tri span{font-size:28px;line-height:1.2}
+.ages .age{font-size:17px}.ages .hpic{width:52px;height:52px}
+.gs{min-height:calc(100vh - 190px);min-height:calc(100dvh - 190px);display:flex;flex-direction:column;justify-content:center}
+.gs .show{font-size:clamp(38px,11vw,60px);min-height:0}
+.gs .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:12px;justify-items:stretch}
+.gs .ow{display:flex;flex-direction:column;align-items:stretch;gap:8px}.gs .ow.long{grid-column:1/-1;flex-direction:row;align-items:center}
+.gs .opts .ow>button:first-child{width:100%;min-width:0;min-height:96px;font-size:clamp(32px,10vw,46px);padding:8px 4px}
+.gs .opts .ow.long>button:first-child{min-height:68px;font-size:22px;padding:8px 14px}
+.gs .opts .spk{align-self:center}.gs.dim .opts .spk{opacity:.4;width:32px;height:32px;font-size:15px}
+.rk,.fl{font-size:12px;opacity:.85}
+body{background:hsl(var(--h) 90% 95%)}
+button{border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;font-weight:900;transition:transform .08s}
+button:hover{transform:none;border-color:var(--line)}
+button:active:not(:disabled){border-bottom-width:2px;transform:translateY(3px)}
+.card{border-radius:22px}.say{border:2px solid var(--line);border-bottom-width:4px}.stage{border-bottom-width:6px}
+.opts button.c0,.opts button.c1,.opts button.c2,.opts button.c3,.opts button.c4{border-bottom-width:6px}
+.opts button.ok{background:#58cc02;border-color:#3f9e00;color:#fff}.opts button.no{background:#ffe3e3;border-color:#ff7b7b;opacity:.7}
+.pbar{flex:1;height:18px;background:var(--line);border-radius:12px;overflow:hidden;min-width:60px}
+.pbar i{display:block;height:100%;border-radius:12px;background:#58cc02;box-shadow:inset 0 5px 0 rgba(255,255,255,.3);animation:pg .6s ease-out forwards}
+@keyframes pg{from{width:var(--from)}to{width:var(--to)}}
+.bn{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:18px 20px calc(18px + env(safe-area-inset-bottom,0px));font:900 22px var(--body);animation:up .25s}
+.bn.good{background:#d7ffb8;color:#2b8a3e}.bn.bad{background:#ffdfe0;color:#c92a2a}
+@keyframes up{from{transform:translateY(100%)}}
+.daily{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;margin-bottom:10px;background:#ffd84d;border-color:#e0b000;color:#3b2f00;font-size:15px}
+.daily.done{background:#d7ffb8;border-color:#8fd85a;color:#2b6a12}
+.daily .di{font-size:30px}.daily .dt{flex:1;display:flex;flex-direction:column;line-height:1.2;font-size:18px}.daily small{font-size:13px;font-weight:700}.daily .fl2{font-size:20px}
+.logo{font-weight:700;letter-spacing:-.5px}
+@keyframes drop{from{transform:translate(-50%,-50px);opacity:0}}
 @keyframes bob{50%{transform:translateY(-8px)}}
 @keyframes jump{50%{transform:translateY(-28px) rotate(8deg)}}
 @keyframes pop{50%{transform:scale(1.2)}}
@@ -308,25 +351,31 @@ const START={a10:2,a12:2,adult:3,big:1};
 const AGES=AGES2;
 
 // ---------- state ----------
-const KEY="umka-v1";let db={},sound=true,age,timer;
-try{db=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const KEY="umka-v2";let db={},sound=true,age,timer,store={cur:null,profiles:{},voice:{}};
+try{store=JSON.parse(localStorage.getItem(KEY))||store}catch(e){}
+if(!store.profiles)store.profiles={};if(!store.voice)store.voice={};
+if(!Object.keys(store.profiles).length){try{const old=JSON.parse(localStorage.getItem("umka-v1"));if(old&&Object.keys(old).length){store.profiles.p1={name:"Игрок 1",av:"🦊",db:old,ach:{},days:[]};store.cur="p1"}}catch(e){}}
+function useProfile(){const p=store.profiles[store.cur];db=p?p.db:{};if(p){p.ach=p.ach||{};p.days=p.days||[]}}
+useProfile();
 const stat=(a,k)=>db[a+"."+k]||(db[a+"."+k]={lvl:START[a]||1,stars:0,ok:0,all:0});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
 const stars=a=>Object.keys(AGES[a].tasks).reduce((s,k)=>s+stat(a,k).stars,0);
 const app=document.getElementById("app");
-function speak(t){try{if(!sound)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ru-RU";u.rate=.9;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith("ru"));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function speak(t,force){try{if(!sound&&!force)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ru-RU";u.rate=store.voice.rate||.9;const vs=speechSynthesis.getVoices(),v=vs.find(v=>v.name===store.voice.name)||vs.find(v=>v.lang.toLowerCase().startsWith("ru"));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 function beep(good){if(!sound)return;try{const c=beep.c||(beep.c=new AudioContext());(good?[660,880]:[220]).forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(c.destination);o.start(c.currentTime+i*.12);o.stop(c.currentTime+i*.12+.14)})}catch(e){}}
-function draw(html){clearTimeout(timer);app.innerHTML=html;scrollTo(0,0)}
+function banner(t,good){document.querySelectorAll(".bn").forEach(e=>e.remove());const d=document.createElement("div");d.className="bn "+(good?"good":"bad");d.textContent=t;document.body.append(d);if(!good)setTimeout(()=>d.remove(),1100)}
+function draw(html){document.querySelectorAll(".bn").forEach(e=>e.remove());clearTimeout(timer);app.innerHTML=html;scrollTo(0,0)}
 const on=(sel,fn)=>app.querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>fn(b,i));
-const soundBtn=()=>`<button id="snd">${sound?"🔊 Звук есть":"🔇 Без звука"}</button>`;
-const bindSound=()=>on("#snd",b=>{sound=!sound;if(!sound)try{speechSynthesis.cancel()}catch(e){}b.textContent=sound?"🔊 Звук есть":"🔇 Без звука"});
+const soundBtn=()=>`<button id="snd" class="ib" aria-label="Звук">${sound?"🔊":"🔇"}</button>`;
+const bindSound=()=>on("#snd",b=>{sound=!sound;if(!sound)try{speechSynthesis.cancel()}catch(e){}b.textContent=sound?"🔊":"🔇"});
 
 const HUE={a2:45,small:135,a6:28,big:212,a10:262,a12:172,adult:345};
 const tint=h=>{app.style.setProperty("--h",h);document.body.style.setProperty("--h",h)};
-function home(){tint(205);section="kids";draw(`<div class="bar"><h1 class="logo" style="--lh:${pick([350,22,145,200,262,320])}">Умная поляна</h1>${soundBtn()}</div><p class="soft">Кто сегодня играет?</p>
-<div class="cards ages">${Object.entries(AGES).map(([k,a])=>`<button class="card" data-a="${k}"><span class="pic hpic" style="background:hsl(${HUE[k]} 85% 78%)">${HERO[k].svg}</span><span class="name"><b class="age">${a.label}</b><small>${HERO[k].name}<br>⭐ ${stars(k)}</small></span></button>`).join("")}</div>
-<p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><button id="chs">♟️ Шахматы</button><button id="par">Успехи</button></p>`);
- on("[data-a]",b=>{age=b.dataset.a;history.pushState({d:1},"");menu();speak("Привет! Выбирай игру.")});on("#par",()=>{history.pushState({d:2},"");parents()});on("#chs",()=>{history.pushState({d:1},"");chessMenu()});bindSound()}
+function home(){tint(205);section="kids";if(!prof())return profileForm(null);const pp=prof(),pts=pstats(db,pp.days).stars;draw(`<div class="bar"><h1 class="logo" style="--lh:${pick([350,22,145,200,262,320])}">Умная поляна</h1>${soundBtn()}</div><button id="dly" class="daily${db._daily===dayKey(new Date())?" done":""}"><span class="di">${db._daily===dayKey(new Date())?"✅":"🎯"}</span><span class="dt"><b>Задание дня</b><small>${db._daily===dayKey(new Date())?"Выполнено! Приходи завтра":"5 заданий · +5 ⭐"}</small></span><span class="fl2">🔥 ${streakOf(pp.days)}</span></button>
+<button id="prof" class="chip">${pp.av} ${esc(pp.name)} · ⭐ ${pts} · ${titleOf(pts)}</button>
+<div class="cards ages">${Object.entries(AGES).map(([k,a])=>`<button class="card" data-a="${k}"><span class="pic hpic" style="background:hsl(${HUE[k]} 85% 78%)">${HERO[k].svg}</span><span class="name"><b class="age">${a.label}</b><small>⭐ ${stars(k)}</small></span></button>`).join("")}</div>
+<div class="tri"><button id="chs"><span>♟️</span>Шахматы</button><button id="awd"><span>🏅</span>Награды</button><button id="par"><span>📊</span>Успехи</button></div>`);
+ on("[data-a]",b=>{age=b.dataset.a;db._age=age;save();history.pushState({d:1},"");menu();speak("Привет! Выбирай игру.")});on("#par",()=>{history.pushState({d:2},"");parents()});on("#chs",()=>{history.pushState({d:1},"");chessMenu()});on("#prof",()=>{history.pushState({d:1},"");profilesScreen()});on("#dly",()=>{if(!db._age){const t=document.createElement("div");t.className="toast";t.textContent="Сначала выбери возраст ниже";document.body.append(t);setTimeout(()=>t.remove(),2200);return}age=db._age;history.pushState({d:1},"");play(null,true)});on("#awd",()=>{history.pushState({d:1},"");awardsScreen()});bindSound()}
 
 function menu(){tint(HUE[age]);let n=0;draw(`<div class="bar"><button id="back">← Назад</button><b>⭐ ${stars(age)}</b>${soundBtn()}</div>
 <div class="hero">${HERO[age].svg}<div class="say">${HERO[age].name}: выбирай игру!</div></div>
@@ -336,23 +385,28 @@ ${AGES[age].list.map(([name,keys])=>`<h2 class="sec">${name}</h2><div class="car
 let section="kids";
 const goBack=()=>history.back();
 try{history.replaceState({d:0},"")}catch(e){}
-addEventListener("popstate",e=>{clearTimeout(timer);try{speechSynthesis.cancel()}catch(x){}(e.state&&e.state.d>0)?(section==="chess"?chessMenu():age?menu():home()):home()});
+addEventListener("popstate",e=>{clearTimeout(timer);try{speechSynthesis.cancel()}catch(x){}(e.state&&e.state.d>0)?(section==="chess"?chessMenu():section==="prof"?profilesScreen():age?menu():home()):home()});
+const OPT_SAY={"<":"меньше","=":"равно",">":"больше"};
+const isH=o=>/^<[a-z\/]/i.test(String(o));
+const optText=o=>{const t=String(o).replace(/<[^>]*>/g,"").trim();return OPT_SAY[t]||t};
 const TOTAL=8;
-function play(k){const task=AGES[age].tasks[k];if(task.memory)return memory(k);
- const st=stat(age,k),marks=[];let n=0,prev="";
- let queue=[];if(task.pool){const seen=st.seen||(st.seen=[]),all=task.pool.map((_,i)=>i);queue=[...mix(all.filter(i=>!seen.includes(i))),...mix(all.filter(i=>seen.includes(i)))]}
- const size=age==="a2"?5:TOTAL,total=task.pool?Math.min(size,queue.length):size;
- function step(){if(n===total)return finish(k,Math.round(marks.filter(m=>m==="g").length/total*TOTAL));
-  let q,key,tries=0,id;if(task.pool){id=queue[n];const[say,right,...wrong]=task.pool[id];q=T(say,task.i,mix([right,...wrong]),right)}else{do{q=task.g(st.lvl);key=q.say+q.show+q.ans}while(key===prev&&++tries<20);prev=key}let missed=false,done=false;
-  const long=q.opts.some(o=>String(o).length>6&&!String(o).startsWith("<"));
-  draw(`<div class="bar"><button id="back">← Игры</button><div class="dots">${Array.from({length:total},(_,i)=>`<i class="${marks[i]||""}"></i>`).join("")}</div>${soundBtn()}</div>
+function play(k,daily){const keys=daily?Object.keys(AGES[age].tasks).filter(x=>!AGES[age].tasks[x].memory):null;let task=AGES[age].tasks[daily?pick(keys):k];if(!daily&&task.memory)return memory(k);
+ let st=daily?null:stat(age,k);const marks=[];let n=0,prev="";
+ let queue=[];if(!daily&&task.pool){const seen=st.seen||(st.seen=[]),all=task.pool.map((_,i)=>i);queue=[...mix(all.filter(i=>!seen.includes(i))),...mix(all.filter(i=>seen.includes(i)))]}
+ const size=daily||age==="a2"?5:TOTAL,total=daily?5:task.pool?Math.min(size,queue.length):size;
+ function step(){if(n===total)return daily?finishDaily(marks.filter(m=>m==="g").length):finish(k,Math.round(marks.filter(m=>m==="g").length/total*TOTAL));
+  if(daily){const kk=pick(keys);task=AGES[age].tasks[kk];st=stat(age,kk)}
+  let q,key,tries=0,id;if(task.pool){id=daily?R(0,task.pool.length-1):queue[n];const[say,right,...wrong]=task.pool[id];q=T(say,task.i,mix([right,...wrong]),right)}else{do{q=task.g(st.lvl);key=q.say+q.show+q.ans}while(key===prev&&++tries<20);prev=key}let missed=false,done=false;
+  const isLong=o=>{const s=String(o);return !isH(s)&&(s.length>6||(s.length>3&&/[А-Яа-яA-Za-z]/.test(s)))},long=q.opts.some(isLong),fsz=o=>{const s=String(o);if(long||isH(s))return"";const n=s.length;return n>=5?"font-size:22px":n===4?"font-size:28px":n===3?"font-size:34px":""};
+  draw(`<div class="bar"><button id="back" class="ib" aria-label="Выйти">✕</button><div class="pbar"><i style="--from:${Math.max(0,n-1)/total*100}%;--to:${n/total*100}%"></i></div>${soundBtn()}</div>
   <div class="hero">${HERO[age].svg}<div class="say">${q.say}</div><button id="rep" aria-label="Повторить задание">🔁</button></div>
-  <div class="stage"><div class="show">${q.show}</div><div class="opts">${q.opts.map((o,i)=>`<button class="${String(o).startsWith("<")?"":"c"+i%5}${long?" long":""}">${o}</button>`).join("")}</div></div>`);
+  <div class="stage gs${age==="a2"||age==="small"?"":" dim"}"><div class="show">${q.show}</div><div class="opts">${q.opts.map((o,i)=>`<span class="ow${long?" long":""}"><button class="${isH(o)?"":"c"+i%5}${long?" long":""}" style="${fsz(o)}">${o}</button>${optText(o)?`<button class="spk" data-i="${i}" aria-label="Озвучить вариант">🔊</button>`:""}</span>`).join("")}</div></div>`);
   speak(q.say);on("#back",goBack);on("#rep",()=>{sound=true;speak(q.say)});bindSound();
-  on(".opts button",(b,i)=>{if(done)return;const good=q.opts[i]===q.ans;beep(good);
-   if(!good){b.classList.add("no");b.disabled=true;missed=true;speak("Попробуй ещё раз");return}
-   done=true;b.classList.add("ok");app.querySelector(".hero").classList.add("happy");st.all++;if(!missed)st.ok++;marks.push(missed?"y":"g");n++;if(task.pool&&!st.seen.includes(id))st.seen.push(id);save();
-   speak(pick(["Молодец!","Отлично!","Верно!","Умница!"]));timer=setTimeout(step,1300)})}
+  on(".opts .spk",b=>speak(optText(q.opts[+b.dataset.i]),true));
+  on(".opts .ow>button:first-child",(b,i)=>{if(done)return;const good=q.opts[i]===q.ans;beep(good);
+   if(!good){b.classList.add("no");b.disabled=true;missed=true;speak("Попробуй ещё раз");banner("Попробуй ещё раз",0);return}
+   done=true;b.classList.add("ok");app.querySelector(".hero").classList.add("happy");st.all++;if(!missed)st.ok++;marks.push(missed?"y":"g");n++;if(task.pool&&!daily&&!st.seen.includes(id))st.seen.push(id);save();
+   const ok=pick(["Молодец!","Отлично!","Верно!","Умница!"]);banner("✔ "+ok,1);speak(ok);timer=setTimeout(step,1300)})}
  step()}
 
 function memory(k){const st=stat(age,k),pairs=AGES[age].tasks[k].memory(st.lvl),cards=[...ANIM,...FOOD];
@@ -365,14 +419,18 @@ function memory(k){const st=stat(age,k),pairs=AGES[age].tasks[k].memory(st.lvl),
   if(deck[x]===deck[y]){beep(true);a.classList.add("ok");c.classList.add("ok");a.style.fontSize=c.style.fontSize="46px";if(++found===pairs){st.all++;const clean=moves<=pairs*2;if(clean)st.ok++;save();timer=setTimeout(()=>finish(k,clean?TOTAL:5),900)}}
   else{lock=true;setTimeout(()=>{[a,c].forEach(e=>{e.textContent="❔";delete e.dataset.open});lock=false},900)}})}
 
-function finish(k,good){const st=stat(age,k),got=good>=7?3:good>=5?2:1,up=got===3&&st.lvl<3;st.stars+=got;if(up)st.lvl++;else if(good<3&&st.lvl>1)st.lvl--;save();
+function finishDaily(good){const today=dayKey(new Date()),first=db._daily!==today;if(first){db._daily=today;db._dailyN=(db._dailyN||0)+1;db._bonus=(db._bonus||0)+5}
+ save();touchDay();setTimeout(checkAch,400);const s=streakOf(prof().days);
+ draw(`<div class="stage"><div class="hero happy" style="justify-content:center">${HERO[age].svg}</div><h2>Задание дня выполнено!</h2><div class="show">🔥 ${s}</div><p>${first?`Серия: ${s} дн. подряд. Бонус +5 ⭐`:"Бонус за сегодня уже получен."}</p><div class="opts"><button id="back" style="font-size:22px">Ура!</button></div></div>`);
+ speak("Задание дня выполнено!");confetti();on("#back",goBack)}
+function finish(k,good){const st=stat(age,k),got=good>=7?3:good>=5?2:1,up=got===3&&st.lvl<3;st.stars+=got;if(up)st.lvl++;else if(good<3&&st.lvl>1)st.lvl--;if(good>=TOTAL)db._perfect=(db._perfect||0)+1;save();touchDay();setTimeout(checkAch,400);
  const msg=up?"Новый уровень!":got>1?"Отличная работа!":"Молодец, что дошёл до конца!";
  draw(`<div class="stage"><div class="hero happy" style="justify-content:center">${HERO[age].svg}</div><h2>${msg}</h2><div class="show">${"⭐".repeat(got)}</div>
  <div class="opts"><button id="again" style="font-size:22px">Ещё раз</button><button id="back" style="font-size:22px">Другая игра</button></div></div>`);
  speak(msg);on("#again",()=>play(k));on("#back",goBack);
  for(let i=0;i<30;i++){const c=document.createElement("span");c.className="confetti";c.textContent=pick(["⭐","🎉","🎈","✨"]);c.style.left=R(0,95)+"%";c.style.animationDelay=Math.random()+"s";document.body.append(c);setTimeout(()=>c.remove(),3500)}}
 
-function parents(){draw(`<div class="bar"><button id="back">← Назад</button><h2>Успехи</h2></div>
+function parents(){draw(`<div class="bar"><button id="back">← Назад</button><h2>Успехи: ${esc(prof().name)}</h2></div>
 ${Object.entries(AGES).map(([a,g])=>`<div class="stage"><h2>${g.label}</h2><div style="overflow-x:auto"><table><tr><th>Игра</th><th>Уровень</th><th>Решено</th><th>С первой попытки</th></tr>${Object.entries(g.tasks).map(([k,t])=>{const s=stat(a,k);return`<tr><td>${t.t}</td><td>${t.pool?"—":s.lvl}</td><td>${s.all}</td><td>${s.all?Math.round(s.ok/s.all*100)+"%":"—"}</td></tr>`}).join("")}</table></div></div>`).join("")}
 <p class="soft">Успехи хранятся только в этом браузере.</p>`);on("#back",goBack)}
 // ===== CHESS ENGINE (0 = empty, 1..6 = P N B R Q K, white > 0, black < 0; index = rank-from-top*8 + file) =====
@@ -526,7 +584,7 @@ function confetti(){for(let i=0;i<24;i++){const e=document.createElement("span")
 const dotsHTML=(n,j)=>`<div class="dots">${Array.from({length:n},(_,k)=>`<i class="${k<j?"g":k===j?"y":""}"></i>`).join("")}</div>`;
 const cBar=(l,mid)=>`<div class="bar"><button id="back">${l}</button>${mid}${soundBtn()}</div>`;
 
-function chessMenu(){tint(150);section="chess";
+function chessMenu(){tint(150);section="chess";chessSide=db["chess.side"]===-1?-1:1;
  const lp=i=>{const L=LESSONS[i],n=L.tasks?L.tasks.length:5;return Math.round(Math.min(n,db["chess.l"+i]||0)/n*100)};
  const card=(attr,pic,bg,name,sm,w)=>`<button class="card" ${attr}><span class="pic hpic" style="background:${bg}">${pic}</span><span class="name"><b class="age${w?" w":""}">${name}</b><small>${sm}</small></span></button>`;
  draw(cBar("← Назад","<h2>Шахматы</h2>")+`<div class="hero">${HERO.uni.svg}<div class="say">Учись играть, решай задачи или играй с героями!</div></div>
@@ -558,7 +616,7 @@ function lessonTask(i,j,tasks){const L=LESSONS[i];if(j>=tasks.length)return less
  paint(c);speak(T0.x);
  on("#hint",()=>{if(c.locked)return;if(T0.tap)c.hint=[sqI(T0.tap),sqI(T0.tap)];else{const sol=chSolve(T0,c.st,left);if(sol)c.hint=[sol[0]&63,(sol[0]>>6)&63]}paint(c)});
  on("#redo",()=>lessonTask(i,j,tasks));on("#rep",()=>{sound=true;speak(T0.x)});on("#back",goBack);bindSound()}
-function lessonDone(i,n){db["chess.l"+i]=n;save();const nx=i+1<LESSONS.length;
+function lessonDone(i,n){db["chess.l"+i]=n;save();touchDay();setTimeout(checkAch,400);const nx=i+1<LESSONS.length;
  draw(`<div class="stage"><div class="hero happy" style="justify-content:center">${HERO.uni.svg}</div><h2>Урок пройден!</h2><div class="show">⭐⭐⭐</div><div class="opts">${nx?`<button id="nx" style="font-size:20px">Следующий урок ▶</button>`:""}<button id="back" style="font-size:20px">К урокам</button></div></div>`);
  speak("Урок пройден! Молодец!");confetti();on("#nx",()=>lessonIntro(i+1));on("#back",goBack)}
 
@@ -568,7 +626,7 @@ function chessPuzzles(type){const list=mix(PUZ[type]).slice(0,6).map(x=>x.split(
   draw(cBar("← Назад",`<b>Задача ${j+1} из ${list.length}</b>`)+dotsHTML(list.length,j).replace(/class="[gy]?"/g,(m,o)=>m)+`<div class="hero">${HERO.uni.svg}<div class="say" id="say">${txt}<br><small>Ты играешь ${st.t>0?"белыми":"чёрными"}.</small></div></div><div id="cbw"></div><div class="cbtn"><button id="hint">💡 Подсказка</button><button id="skip">Пропустить ▶</button></div>`);
   const say=t=>{app.querySelector("#say").textContent=t};
   const c=makeCtx({st,flip:st.t<0,side:st.t,onMove(m){const u=sqN(m&63)+sqN((m>>6)&63),a=chMake(c.st,m),ok=type==="mate"?(chKingAtt(a.b,a.t)&&chLegal(a).length===0):sols.has(u);
-   if(ok){c.st=a;c.last=[m&63,(m>>6)&63];c.locked=true;paint(c);beep(true);say(pick(["Верно!","Молодец!","Отлично!"]));db["chess.puz."+type]=(db["chess.puz."+type]||0)+1;save();marks.push(miss?"y":"g");timer=setTimeout(()=>{j++;next()},1100)}
+   if(ok){c.st=a;c.last=[m&63,(m>>6)&63];c.locked=true;paint(c);beep(true);say(pick(["Верно!","Молодец!","Отлично!"]));db["chess.puz."+type]=(db["chess.puz."+type]||0)+1;save();touchDay();setTimeout(checkAch,400);marks.push(miss?"y":"g");timer=setTimeout(()=>{j++;next()},1100)}
    else{miss=true;beep(false);say("Не то. Подумай ещё!");c.sel=-1;paint(c)}}});
   paint(c);on("#hint",()=>{if(c.locked)return;const u=[...sols][0];c.hint=[sqI(u.slice(0,2)),sqI(u.slice(2))];paint(c)});
   on("#skip",()=>{marks.push("");j++;next()});on("#back",goBack);bindSound()}
@@ -586,12 +644,87 @@ function chessPlay(id){const C=OPP[id],side=chessSide,name=HERO[C.h].name;let st
   if(mine){busy=true;sync();say("Думаю…");timer=setTimeout(()=>{const mv=chPick(st,C.lv);busy=false;apply(mv,false)},120)}else sync()}
  function end(kind,resign){over=kind;const winner=resign?-side:kind==="mate"?-st.t:0;let title,sp;
   if(winner===side){title=`🏆 Ты победил: ${name}!`;db["chess.win."+id]=(db["chess.win."+id]||0)+1;save();sp=C.lose;confetti();beep(true)}else if(winner){title="Ты проиграл. Попробуй ещё!";sp=C.win}else{title="Ничья!";sp="Ничья! Хорошая партия."}
-  say(sp);speak(title.replace("🏆 ",""));sync();app.querySelector("#rbox").innerHTML=`<div class="stage" style="margin-top:12px"><h2>${title}</h2><div class="opts"><button id="again" style="font-size:20px">Ещё раз</button><button id="heroes" style="font-size:20px">Другой герой</button></div></div>`;on("#again",()=>chessPlay(id));on("#heroes",goBack)}
+  touchDay();setTimeout(checkAch,700);say(sp);speak(title.replace("🏆 ",""));sync();app.querySelector("#rbox").innerHTML=`<div class="stage" style="margin-top:12px"><h2>${title}</h2><div class="opts"><button id="again" style="font-size:20px">Ещё раз</button><button id="heroes" style="font-size:20px">Другой герой</button></div></div>`;on("#again",()=>chessPlay(id));on("#heroes",goBack)}
  on("#hint",()=>{if(over||busy||st.t!==side)return;const m=chPick(st,{d:3,q:1,ms:1200});hint=[m&63,(m>>6)&63];say("Попробуй сходить так.");sync()});
  on("#undo",()=>{if(over||busy||hist.length<2)return;clearTimeout(timer);hist.pop();if(hist.length>1&&hist[hist.length-1].t!==side)hist.pop();st=hist[hist.length-1];keys={};hist.forEach(h=>{const k=chKey(h);keys[k]=(keys[k]||0)+1});last=null;hint=null;busy=false;say("Ход возвращён.");sync();if(st.t!==side){busy=true;sync();timer=setTimeout(()=>{const mv=chPick(st,C.lv);busy=false;apply(mv,false)},120)}});
  on("#res",()=>{if(!over&&!busy)end("resign",true)});on("#back",goBack);bindSound();
  sync();if(st.t!==side){busy=true;sync();timer=setTimeout(()=>{const mv=chPick(st,C.lv);busy=false;apply(mv,false)},300)}}
 
+
+// ===== PROFILES, AWARDS, VOICE =====
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const AVS=["🦊","🐱","🐶","🐼","🦁","🐸","🐵","🦄","🐯","🐰","🤖","🐲"];
+const prof=()=>store.profiles[store.cur];
+const dayKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function touchDay(){const p=prof();if(!p)return;const k=dayKey(new Date());p.days=p.days||[];if(!p.days.includes(k)){p.days.push(k);if(p.days.length>400)p.days.shift();save()}}
+function streakOf(days){const set=new Set(days||[]);let d=new Date(),n=0;if(!set.has(dayKey(d)))d.setDate(d.getDate()-1);while(set.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function pstats(dbx,days){let stars=0,solved=0,maxLvl=1,games=0;
+ for(const a in AGES)for(const k in AGES[a].tasks){const s=dbx[a+"."+k];if(s){stars+=s.stars;solved+=s.all;if(s.lvl>maxLvl)maxLvl=s.lvl;if(s.all>0)games++}}
+ let wins=0,winsAll=0;for(const id in OPP){const w=dbx["chess.win."+id]||0;wins+=w;if(w)winsAll++}
+ let les=0;LESSONS.forEach((L,i)=>{if((dbx["chess.l"+i]||0)>=(L.tasks?L.tasks.length:5))les++});
+ const puz=(dbx["chess.puz.mate"]||0)+(dbx["chess.puz.win"]||0);
+ return{stars:stars+les*3+wins*5+puz+(dbx._bonus||0),daily:dbx._dailyN||0,solved,maxLvl,games,wins,winsAll,les,puz,perfect:dbx._perfect||0,streak:streakOf(days)}}
+const TITLES=[[0,"Новичок"],[20,"Исследователь"],[60,"Знаток"],[150,"Мастер"],[400,"Профессор"],[1000,"Легенда"]];
+const titleOf=n=>TITLES.filter(t=>n>=t[0]).pop()[1];
+const ACH=[
+ {id:"first",i:"🌱",t:"Первый шаг",d:"Реши первое задание",ok:P=>P.solved>=1},
+ {id:"s10",i:"⭐",t:"Звёздочка",d:"Набери 10 очков",ok:P=>P.stars>=10},{id:"s50",i:"🌟",t:"Звёздный ученик",d:"Набери 50 очков",ok:P=>P.stars>=50},
+ {id:"s150",i:"💫",t:"Звёздный мастер",d:"Набери 150 очков",ok:P=>P.stars>=150},{id:"s400",i:"🌠",t:"Звёздный профессор",d:"Набери 400 очков",ok:P=>P.stars>=400},{id:"s1000",i:"🌌",t:"Звёздная легенда",d:"Набери 1000 очков",ok:P=>P.stars>=1000},
+ {id:"d3",i:"🔥",t:"Три дня подряд",d:"Играй 3 дня подряд",ok:P=>P.streak>=3},{id:"d7",i:"🔥",t:"Неделя без пропусков",d:"Играй 7 дней подряд",ok:P=>P.streak>=7},{id:"d30",i:"🏔️",t:"Месяц упорства",d:"Играй 30 дней подряд",ok:P=>P.streak>=30},
+ {id:"p1",i:"🎯",t:"Без единой ошибки",d:"Пройди игру с первой попытки",ok:P=>P.perfect>=1},{id:"p10",i:"🏹",t:"Снайпер",d:"10 игр без ошибок",ok:P=>P.perfect>=10},
+ {id:"l2",i:"🚀",t:"Новый уровень",d:"Дойди до 2 уровня в любой игре",ok:P=>P.maxLvl>=2},{id:"l3",i:"🛸",t:"Высший уровень",d:"Дойди до 3 уровня",ok:P=>P.maxLvl>=3},
+ {id:"g5",i:"🔍",t:"Любопытный",d:"Попробуй 5 разных игр",ok:P=>P.games>=5},{id:"g15",i:"🧭",t:"Исследователь игр",d:"Попробуй 15 разных игр",ok:P=>P.games>=15},
+ {id:"t50",i:"📘",t:"50 заданий",d:"Реши 50 заданий",ok:P=>P.solved>=50},{id:"t200",i:"📚",t:"200 заданий",d:"Реши 200 заданий",ok:P=>P.solved>=200},{id:"t1000",i:"🏆",t:"Тысяча!",d:"Реши 1000 заданий",ok:P=>P.solved>=1000},
+ {id:"dl1",i:"🎯",t:"Задание дня",d:"Выполни задание дня",ok:P=>P.daily>=1},{id:"dl7",i:"📅",t:"Неделя заданий",d:"Задание дня 7 раз",ok:P=>P.daily>=7},{id:"dl30",i:"🗓️",t:"Месяц заданий",d:"Задание дня 30 раз",ok:P=>P.daily>=30},
+ {id:"c1",i:"♟️",t:"Первый урок шахмат",d:"Пройди урок шахмат",ok:P=>P.les>=1},{id:"c11",i:"🎓",t:"Шахматная школа",d:"Пройди все 11 уроков",ok:P=>P.les>=11},
+ {id:"z10",i:"🧩",t:"Решатель задач",d:"Реши 10 шахматных задач",ok:P=>P.puz>=10},{id:"z40",i:"🧠",t:"Мастер задач",d:"Реши 40 шахматных задач",ok:P=>P.puz>=40},
+ {id:"w1",i:"🥇",t:"Первая победа",d:"Выиграй партию у героя",ok:P=>P.wins>=1},{id:"w4",i:"🛡️",t:"Четыре героя",d:"Победи четырёх героев",ok:P=>P.winsAll>=4},{id:"w7",i:"👑",t:"Король доски",d:"Победи всех героев",ok:P=>P.winsAll>=7}];
+function checkAch(){const p=prof();if(!p)return;p.ach=p.ach||{};const P=pstats(db,p.days),n=[];
+ for(const a of ACH)if(!p.ach[a.id]&&a.ok(P)){p.ach[a.id]=Date.now();n.push(a)}
+ if(!n.length)return;save();confetti();beep(true);
+ const t=document.createElement("div");t.className="toast";t.innerHTML=n.slice(0,2).map(a=>`${a.i} Новая награда: <b>${a.t}</b>`).join("<br>")+(n.length>2?`<br>и ещё ${n.length-2}`:"");document.body.append(t);setTimeout(()=>t.remove(),4500)}
+function profileForm(id){tint(205);const p=id?store.profiles[id]:null;let av=p?p.av:pick(AVS);const has=Object.keys(store.profiles).length>0;
+ draw((has?`<div class="bar"><button id="back">← Назад</button></div>`:"")+`<h1 class="logo" style="--lh:${pick([350,22,145,200,262,320])}">${p?"Изменить профиль":"Давай знакомиться!"}</h1>
+ <p class="soft">Как тебя зовут?</p><input id="nm" type="text" maxlength="14" autocomplete="off" placeholder="Имя" value="${p?esc(p.name):""}">
+ <p class="soft">Выбери героя:</p><div class="avs">${AVS.map(a=>`<button class="av${a===av?" sel":""}">${a}</button>`).join("")}</div>
+ <p><button id="ok" style="font-size:22px">Готово</button></p>`);
+ on(".avs .av",b=>{av=b.textContent;app.querySelectorAll(".av").forEach(x=>x.classList.toggle("sel",x===b))});
+ on("#ok",()=>{const name=app.querySelector("#nm").value.trim()||"Игрок";
+  if(p){p.name=name;p.av=av}else{const nid="p"+Date.now();store.profiles[nid]={name,av,db:{},ach:{},days:[]};store.cur=nid;useProfile()}
+  save();if(history.state&&history.state.d>0)history.back();else home()});
+ on("#back",goBack)}
+function fillVoices(){const sel=app.querySelector("#vsel");if(!sel)return;let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith("ru"))}catch(e){}
+ sel.innerHTML=`<option value="">Автоматически</option>`+vs.map(v=>`<option value="${esc(v.name)}"${v.name===store.voice.name?" selected":""}>${esc(v.name)}${v.localService?"":" (онлайн)"}</option>`).join("");
+ const m=app.querySelector("#vmsg");if(m)m.textContent=vs.length?`Найдено русских голосов: ${vs.length}.`:"Русские голоса не найдены. Установи их в настройках телефона."}
+function profilesScreen(){tint(205);section="prof";const cur=store.cur;
+ draw(`<div class="bar"><button id="back">← Назад</button><h2>Профили</h2></div>
+ <div class="cards ages">${Object.entries(store.profiles).map(([id,p])=>{const s=pstats(p.db,p.days).stars;return`<button class="card${id===cur?" cur":""}" data-p="${id}"><span class="pic hpic" style="background:hsl(${(id.length*77+s*7)%360} 80% 80%);font-size:34px">${p.av}</span><span class="name"><b class="age w">${esc(p.name)}</b><small>⭐ ${s} · ${titleOf(s)}</small></span></button>`}).join("")}</div>
+ <p class="row" style="margin-top:14px"><button id="newp">➕ Новый</button><button id="edit">✏️ Изменить</button><button id="del">🗑️ Удалить</button></p>
+ <h2 class="sec">Голос озвучки</h2><div class="stage" style="text-align:left"><label class="v" for="vsel">Голос</label><select id="vsel"></select>
+ <label class="v" for="vrate">Скорость речи</label><input id="vrate" type="range" min="0.6" max="1.2" step="0.1" value="${store.voice.rate||0.9}">
+ <p class="row" style="margin-top:12px"><button id="vtest">▶ Проверить голос</button></p>
+ <p class="soft" id="vmsg"></p><p class="soft">Голоса берутся из телефона. Другие голоса можно установить в настройках. Android: «Синтез речи» → Google → голосовые данные. iPhone: «Универсальный доступ» → «Устный контент» → «Голоса» → русский.</p></div>
+ <details><summary>Резервная копия профиля</summary><p class="soft">Скопируй код и вставь его на другом телефоне, чтобы перенести успехи.</p>
+ <textarea id="bk" readonly rows="3"></textarea><p class="row"><button id="cp">📋 Скопировать код</button></p>
+ <p class="soft">Загрузить копию:</p><textarea id="imp" rows="3" placeholder="Вставь сюда код"></textarea><p class="row"><button id="doimp">📥 Загрузить</button></p><p class="soft" id="impm"></p></details>`);
+ on("[data-p]",b=>{store.cur=b.dataset.p;useProfile();save();history.back()});
+ on("#newp",()=>profileForm(null));on("#edit",()=>profileForm(store.cur));
+ on("#del",b=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Точно удалить?";return}
+  delete store.profiles[store.cur];const ids=Object.keys(store.profiles);store.cur=ids[0]||null;useProfile();save();ids.length?profilesScreen():profileForm(null)});
+ fillVoices();try{speechSynthesis.onvoiceschanged=fillVoices}catch(e){}
+ app.querySelector("#vsel").onchange=e=>{store.voice.name=e.target.value;save();speak("Привет! Я умная поляна.",true)};
+ app.querySelector("#vrate").onchange=e=>{store.voice.rate=+e.target.value;save();speak("Так я буду говорить.",true)};
+ on("#vtest",()=>speak("Привет! Давай играть и учиться.",true));
+ const p=prof(),code=btoa(unescape(encodeURIComponent(JSON.stringify({name:p.name,av:p.av,db:p.db,ach:p.ach||{},days:p.days||[]}))));
+ app.querySelector("#bk").value=code;
+ on("#cp",()=>{const t=app.querySelector("#bk");t.select();try{navigator.clipboard.writeText(code).catch(()=>{})}catch(e){}});
+ on("#doimp",()=>{const m=app.querySelector("#impm");try{const o=JSON.parse(decodeURIComponent(escape(atob(app.querySelector("#imp").value.trim()))));if(!o||typeof o.db!=="object"||!o.name)throw 0;
+  const nid="p"+Date.now();store.profiles[nid]={name:String(o.name).slice(0,14),av:o.av||"🦊",db:o.db,ach:o.ach||{},days:o.days||[]};save();profilesScreen()}catch(e){m.textContent="Код не подошёл. Проверь, что скопирован весь текст."}});
+ on("#back",goBack)}
+function awardsScreen(){tint(45);section="awd";const p=prof(),got=p.ach||{};
+ draw(`<div class="bar"><button id="back">← Назад</button><h2>Награды</h2></div><p class="soft">${esc(p.name)}: получено ${Object.keys(got).length} из ${ACH.length}</p>
+ <div class="cards ages">${ACH.map((a,n)=>`<button class="card aw${got[a.id]?"":" lock"}" tabindex="-1"><span class="pic hpic" style="background:hsl(${n*29} 80% 80%);font-size:32px">${got[a.id]?a.i:"🔒"}</span><span class="name"><b class="age w">${a.t}</b><small>${a.d}</small></span></button>`).join("")}</div>`);
+ on("#back",goBack)}
 
 home();
 </script>
